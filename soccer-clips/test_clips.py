@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import logging
+import math
 import subprocess
 import unittest
 from fractions import Fraction
@@ -30,9 +31,35 @@ class ClipTests(unittest.TestCase):
             self.assertEqual(len(files), count)
             self.assertCountEqual(files, [p for p in paths if p.startswith(folder + "/")])
 
+    def test_stepover_pose_trial(self):
+        """The trial's points refer to source pixels, even though the preview is cropped."""
+        trial = ROOT / "mediapipe"
+        source, = (row for row in self.rows if row["path"] == "clips/05_stepover_front.mp4")
+        count, fps = int(source["frames"]), int(source["fps"])
+        with (trial / "stepover-landmarks.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), count * 33)
+        labels = [row["landmark"] for row in rows[:33]]
+        self.assertEqual(len(set(labels)), 33)
+        self.assertEqual(labels[27:], [
+            "left_ankle", "right_ankle", "left_heel", "right_heel",
+            "left_foot_index", "right_foot_index",
+        ])
+        for index, row in enumerate(rows):
+            frame, joint = divmod(index, 33)
+            self.assertEqual((int(row["frame"]), int(row["landmark_id"])), (frame, joint))
+            self.assertEqual(row["landmark"], labels[joint])
+            self.assertAlmostEqual(float(row["seconds"]), frame / fps, places=6)
+            for axis, dimension in (("x", "width"), ("y", "height")):
+                self.assertTrue(0 <= float(row[f"image_{axis}_px"]) < int(source[dimension]))
+            for axis in "xyz":
+                self.assertTrue(math.isfinite(float(row[f"hip_{axis}_m"])))
+            for score in ("visibility", "presence"):
+                self.assertTrue(0 <= float(row[score]) <= 1)
+
     def test_stepover_previews(self):
-        """The tracking overlay must follow the 74 source timestamps exactly."""
-        for video in ("flowhmr/stepover-tracking.mp4",):
+        """Both included overlays must follow the 74 source timestamps exactly."""
+        for video in ("mediapipe/stepover-pose.mp4", "flowhmr/stepover-tracking.mp4"):
             with self.subTest(video=video):
                 info = json.loads(subprocess.check_output([
                     "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",

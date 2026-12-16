@@ -4,7 +4,7 @@ Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one playe
 
 [Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Mac setup and architecture](ARCHITECTURE.md)
 
-Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. Model files, workspaces and 3D renders stay local.
+Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
 | Folder | Clips | Time | Use |
 | --- | ---: | ---: | --- |
@@ -18,6 +18,8 @@ Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and 
 | Run | Local preview | Local motion |
 | --- | --- | --- |
 | [FlowHMR with SMPL-H](flowhmr/README.md) | `flowhmr/stepover-3d.mp4` | `flowhmr/stepover.fbx` and `.bvh` |
+
+For a separate estimate available now, [watch the MediaPipe preview](mediapipe/stepover-pose.mp4) or [inspect its landmarks and limitations](mediapipe/README.md). It covers the same 74 frames without changing the FlowHMR project.
 
 ## Using a separate upstream FlowHMR checkout
 
