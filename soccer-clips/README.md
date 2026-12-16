@@ -15,8 +15,11 @@ Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and 
 
 ## Front stepover on this Mac
 
+GVHMR and FlowHMR ran locally with a fixed camera on all 74 frames. The local `stepover-comparison.mp4` includes a quarter-speed replay from a second rendering angle. At 1.87 seconds the player's left foot appears planted. FlowHMR keeps it [closer to the estimated floor](gvhmr/floor-clearance.csv) in this example.
+
 | Run | Local preview | Local motion |
 | --- | --- | --- |
+| [GVHMR with SMPL-X](gvhmr/README.md) | `gvhmr/stepover-gvhmr.mp4` | `gvhmr/stepover-gvhmr.fbx` and `.bvh` |
 | [FlowHMR with SMPL-H](flowhmr/README.md) | `flowhmr/stepover-3d.mp4` | `flowhmr/stepover.fbx` and `.bvh` |
 
 For a separate estimate available now, [watch the MediaPipe preview](mediapipe/stepover-pose.mp4) or [inspect its landmarks and limitations](mediapipe/README.md). It covers the same 74 frames without changing the FlowHMR project.

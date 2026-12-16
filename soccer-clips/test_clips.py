@@ -71,6 +71,21 @@ class ClipTests(unittest.TestCase):
                     [Fraction(index, 30) for index in range(74)],
                 )
 
+    def test_clearance_references_each_source_frame_once(self):
+        with (ROOT / "gvhmr/floor-clearance.csv").open(newline="") as handle:
+            rows = list(csv.reader(handle))[1:]
+        self.assertEqual(len(rows), 74)
+        for i, (frame, seconds, gv, flow) in enumerate(rows):
+            self.assertEqual(int(frame), i)
+            self.assertAlmostEqual(float(seconds), i/30, places=6)
+            for value in (gv, flow):
+                self.assertTrue(math.isfinite(float(value)) and float(value) >= 0)
+        # One constant floor per take retains airborne frames.
+        for column in (2, 3):
+            values = [float(row[column]) for row in rows]
+            self.assertEqual(min(values), 0)
+            self.assertGreater(max(values), 0)
+
     def test_video_and_metadata(self):
         for row in self.rows:
             with self.subTest(clip=row["path"]):

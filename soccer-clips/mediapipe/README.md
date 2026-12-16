@@ -24,7 +24,7 @@ The saved trial uses the RGB MoCap tracking boxes from the local `../flowhmr/ste
 
 [FlowHMR](https://github.com/flowhmr/flowhmr/blob/main/docs/inference.md) consumes learned features from the body and both hand decoders. The installed extractor concatenates them into 3,072 values per frame. MediaPipe coordinates cannot replace these features. Fast SAM uses the same weights. [Meta requires access for both published SAM 3D Body variants](https://github.com/facebookresearch/sam-3d-body/blob/main/INSTALL.md).
 
-The [GVHMR workflow](https://github.com/toyxyz/toyxyz_RGBMocap/blob/macos_support/docs/models/GVHMR.md) uses HMR2, ViTPose, GVHMR and [SMPL-X v1.1 Neutral](https://smpl-x.is.tue.mpg.de/) for body reconstruction.
+The [GVHMR workflow](https://github.com/toyxyz/toyxyz_RGBMocap/blob/macos_support/docs/models/GVHMR.md) uses HMR2, ViTPose, GVHMR and [SMPL-X v1.1 Neutral](https://smpl-x.is.tue.mpg.de/) for body reconstruction. Both [GVHMR](../gvhmr/README.md) and [FlowHMR](../flowhmr/README.md) subsequently ran on this clip. [Compare their outputs](../gvhmr/README.md#what-to-inspect).
 
 ## Credit
 

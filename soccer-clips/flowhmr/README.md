@@ -2,7 +2,7 @@
 
 [Watch the 2D player track](stepover-tracking.mp4) · [Original clip](../clips/05_stepover_front.mp4) · [Mac setup](../ARCHITECTURE.md#mac-reconstruction-setup)
 
-The completed pilot produced local files `stepover-3d.mp4`, `stepover.fbx` and `stepover.bvh`.
+The completed pilot produced local files `stepover-3d.mp4`, `stepover.fbx` and `stepover.bvh`. [Compare the results with GVHMR](../gvhmr/README.md#what-to-inspect).
 
 FlowHMR processed all 74 frames at 30 fps with a fixed camera, SAM 3D Body DINOv3 and neutral AMASS SMPL-H. The installed Mac workflow used Fast SAM for body features on every frame and sampled hand features on 20 frames with interpolation. It integrated 20 steps using the full sequence. The selected result is `initial`.
 
