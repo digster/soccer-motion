@@ -30,6 +30,20 @@ class ClipTests(unittest.TestCase):
             self.assertEqual(len(files), count)
             self.assertCountEqual(files, [p for p in paths if p.startswith(folder + "/")])
 
+    def test_stepover_previews(self):
+        """The tracking overlay must follow the 74 source timestamps exactly."""
+        for video in ("flowhmr/stepover-tracking.mp4",):
+            with self.subTest(video=video):
+                info = json.loads(subprocess.check_output([
+                    "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                    "frame=best_effort_timestamp:stream=time_base", "-of", "json", str(ROOT / video),
+                ]))
+                time_base = Fraction(info["streams"][0]["time_base"])
+                self.assertEqual(
+                    [frame["best_effort_timestamp"] * time_base for frame in info["frames"]],
+                    [Fraction(index, 30) for index in range(74)],
+                )
+
     def test_video_and_metadata(self):
         for row in self.rows:
             with self.subTest(clip=row["path"]):

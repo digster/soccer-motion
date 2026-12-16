@@ -2,7 +2,7 @@
 
 Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one player, a steady view and a clear change of direction. For a goalkeeper example, try [17 · Low block](clips/17_keeper_low_block.mp4).
 
-[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv)
+[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Mac setup and architecture](ARCHITECTURE.md)
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. Model files, workspaces and 3D renders stay local.
 
@@ -12,6 +12,12 @@ Run `make test` from the repository root to check a clone with Git, uv, Python 3
 | [review](review/) | 19–20 | 5.87 s | Check the selected player and inspect the result |
 
 Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and a constant 30 fps. Each excerpt keeps a fixed image window throughout the shot, so the player's movement across the field remains visible. Some cameras pan. The contact sheet uses tighter framing for readability. Source-rate conversion drops or repeats frames as needed, with no generated in-between poses or intentional speed changes.
+
+## Front stepover on this Mac
+
+| Run | Local preview | Local motion |
+| --- | --- | --- |
+| [FlowHMR with SMPL-H](flowhmr/README.md) | `flowhmr/stepover-3d.mp4` | `flowhmr/stepover.fbx` and `.bvh` |
 
 ## Using a separate upstream FlowHMR checkout
 
@@ -33,7 +39,7 @@ The [FlowHMR web demo](https://github.com/flowhmr/flowhmr/blob/main/docs/web_dem
 
 The set covers cone work, feints, stepovers, passing, striking, aerial control, a header, a throw-in, off-ball running and goalkeeping. Some athletes appear in multiple clips. Clips 11–14 come from a football-tennis drill. The ball can leave the picture after contact.
 
-I inspected source footage and the trimmed videos. An independent Apple Vision body-pose check found at least one pose in all 1,821 main frames and 175 of 176 review frames. The missing detection was zero-based frame 61 of clip 19. This check can include other people and does not verify continuous identity, joint accuracy or 3D reconstruction.
+I inspected source footage and the trimmed videos. An independent Apple Vision body-pose check found at least one pose in all 1,821 main frames and 175 of 176 review frames. The missing detection was zero-based frame 61 of clip 19. This check can include other people and does not verify continuous identity, joint accuracy or 3D reconstruction. Only clip 05 has been tried in the Mac FlowHMR workflow.
 
 Each CSV row gives a relative path, player cue, action, camera type, technical details, pose count, credit, license, source window, crop and SHA-256 digest. Preview frame numbers start at zero. Times are seconds, and the nominal source end is exclusive. Source times for the football-tennis clips refer to the Commons file. The output dimensions and top-left offsets define the crop in source pixels.
 

@@ -5,3 +5,4 @@ CLIPS := soccer-clips
 .PHONY: test
 test:
 	$(PYTHON) -m unittest discover -s $(CLIPS) -v
+	$(PYTHON) $(CLIPS)/flowhmr/test_stepover.py -v
