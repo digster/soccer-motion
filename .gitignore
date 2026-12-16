@@ -1,0 +1,71 @@
+# This checkout shares its parent workspace with private notes, synced sources,
+# unrelated projects and a separate tools/RGBMoCap installation. Opt in at root.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/Makefile
+!/LICENSE
+!/soccer-clips/
+
+# Local state and credentials.
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+*.tmp
+
+# Provider downloads and private inference state, even outside the import folder.
+model-import/
+models/
+checkpoints/
+model_config.yaml
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.task
+*.pkl
+*.pickle
+*.bin
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.7z
+*.part
+*.crdownload
+
+# RGB MoCap workspaces, rendered previews and animated rigs stay on the machine.
+.work/
+tracking/
+stepover/
+projects/
+runs/
+outputs/
+exports/
+*.fbx
+*.bvh
+*.blend
+*.blend[0-9]*
+*.mov
+*.webm
+*.mp4
+
+# The 20 credited inputs and two small annotated fixtures ship with the tests.
+!/soccer-clips/clips/*.mp4
+!/soccer-clips/review/*.mp4
+!/soccer-clips/flowhmr/stepover-tracking.mp4
+!/soccer-clips/mediapipe/stepover-pose.mp4
