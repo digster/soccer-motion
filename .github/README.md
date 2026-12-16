@@ -1,0 +1,25 @@
+# Soccer motion analysis
+
+Twenty short, credited soccer clips and a front stepover study comparing FlowHMR, GVHMR, SAM 3D Body and MediaPipe on Apple Silicon. Each input has a fixed crop, 30 fps timing and a target player.
+
+[Browse the contact sheet](../soccer-clips/contact-sheet.jpg) · [Open the collection](../soccer-clips/README.md) · [Read the analysis plan](../soccer-clips/WORKFLOW.md)
+
+## Explore the stepover
+
+Start with [clip 05](../soccer-clips/clips/05_stepover_front.mp4). Compare the [player track](../soccer-clips/flowhmr/stepover-tracking.mp4) and [pose preview](../soccer-clips/mediapipe/stepover-pose.mp4). The [floor clearance table](../soccer-clips/gvhmr/floor-clearance.csv) and [SAM landmarks](../soccer-clips/sam3d/stepover-landmarks.csv) use zero-based frame numbers. These estimates support visual review. The footage has no calibrated ground truth.
+
+## Verify a clone
+
+From the repository root, use Git, Make, uv, Python 3.10 or newer and FFmpeg with ffprobe. On a Mac with Homebrew and the Command Line Tools installed, `brew install uv ffmpeg` supplies the additional tools.
+
+```sh
+make test
+```
+
+This checks all 20 clips against the [manifest](../soccer-clips/manifest.csv), the [19-clip queue](../soccer-clips/analysis-queue.csv), both overlays, the data tables, launcher and Git exclusions. No accounts, GPU or model downloads are required for these checks.
+
+## Reconstruct motion
+
+Follow the [Mac setup and data flow](../soccer-clips/ARCHITECTURE.md). The [FlowHMR](../soccer-clips/flowhmr/README.md), [GVHMR](../soccer-clips/gvhmr/README.md) and [SAM](../soccer-clips/sam3d/README.md) guides describe the completed pilot. Use `make test-local` with its saved workspaces, meshes and exports present.
+
+The original scripts are covered by the [MIT license](../LICENSE). Keep the [footage credits and individual terms](../soccer-clips/README.md#footage-credits) with clips and previews. The license for the scripts does not cover recordings, data, model weights or third-party software.

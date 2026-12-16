@@ -6,6 +6,8 @@ Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one playe
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
+For the remaining 19 clips on this Mac, follow the [analysis workflow](WORKFLOW.md) and [clip-by-clip queue](analysis-queue.csv). Start with 06, 12 and 14. The input folders group clips by tracking difficulty. The queue also accounts for camera motion.
+
 | Folder | Clips | Time | Use |
 | --- | ---: | ---: | --- |
 | [clips](clips/) | 01–18 | 60.70 s | Main batch for automatic processing |

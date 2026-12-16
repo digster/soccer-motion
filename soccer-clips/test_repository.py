@@ -12,6 +12,24 @@ ROOT = HERE.parent
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_queue_covers_remaining_sources_once(self):
+        with (HERE / "manifest.csv").open(encoding="utf-8", newline="") as stream:
+            sources = {row["path"]: row for row in csv.DictReader(stream)}
+        del sources["clips/05_stepover_front.mp4"]
+        with (HERE / "analysis-queue.csv").open(encoding="utf-8", newline="") as stream:
+            queue = list(csv.DictReader(stream))
+
+        self.assertCountEqual([row["path"] for row in queue], sources.keys())
+        for position, row in enumerate(queue, start=1):
+            with self.subTest(clip=row["path"]):
+                source = sources[row["path"]]
+                self.assertEqual(int(row["order"]), position)
+                self.assertEqual(row["target"], source["target"])
+                self.assertIn(int(row["seek_frame"]), range(int(source["frames"])))
+                self.assertEqual(row["batch"] == "manual", row["path"].startswith("review/"))
+                self.assertIn(row["camera"], ("static", "moving"))
+                self.assertTrue(row["review_focus"].strip())
+
     def test_sam_table_without_mesh_cache(self):
         # The local SAM tests also compare these rows against the private mesh cache.
         # A fresh checkout can still verify ordering, timing and finite coordinates.
