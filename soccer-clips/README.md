@@ -2,7 +2,7 @@
 
 Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one player, a steady view and a clear change of direction. For a goalkeeper example, try [17 · Low block](clips/17_keeper_low_block.mp4).
 
-[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Mac setup and architecture](ARCHITECTURE.md)
+[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Tools and models](TOOLS.md) · [Mac setup and architecture](ARCHITECTURE.md)
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
@@ -14,6 +14,8 @@ Run `make test` from the repository root to check a clone with Git, uv, Python 3
 Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and a constant 30 fps. Each excerpt keeps a fixed image window throughout the shot, so the player's movement across the field remains visible. Some cameras pan. The contact sheet uses tighter framing for readability. Source-rate conversion drops or repeats frames as needed, with no generated in-between poses or intentional speed changes.
 
 ## Front stepover on this Mac
+
+The [standalone SAM test](sam3d/README.md) estimated 70 landmarks in every frame. The local replay `sam3d/stepover-sam3d.mp4` marks both feet on the source video. [Point coordinates](sam3d/stepover-landmarks.csv)
 
 GVHMR and FlowHMR ran locally with a fixed camera on all 74 frames. The local `stepover-comparison.mp4` includes a quarter-speed replay from a second rendering angle. At 1.87 seconds the player's left foot appears planted. FlowHMR keeps it [closer to the estimated floor](gvhmr/floor-clearance.csv) in this example.
 

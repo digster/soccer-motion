@@ -1,5 +1,7 @@
 """Check the public inputs and repository boundaries without launching RGB MoCap."""
 
+import csv
+import math
 import subprocess
 import unittest
 from pathlib import Path
@@ -10,6 +12,23 @@ ROOT = HERE.parent
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_sam_table_without_mesh_cache(self):
+        # The local SAM tests also compare these rows against the private mesh cache.
+        # A fresh checkout can still verify ordering, timing and finite coordinates.
+        with (HERE / "sam3d/stepover-landmarks.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 74 * 70)
+        labels = [row["landmark"] for row in rows[:70]]
+        self.assertEqual(len(set(labels)), 70)
+        for index, row in enumerate(rows):
+            frame, joint = divmod(index, 70)
+            self.assertEqual((int(row["frame"]), int(row["landmark_id"])), (frame, joint))
+            self.assertEqual(row["landmark"], labels[joint])
+            self.assertAlmostEqual(float(row["seconds"]), frame / 30, places=6)
+            for key in ("image_x_px", "image_y_px", "camera_x_m", "camera_y_m", "camera_z_m",
+                        "hip_x_m", "hip_y_m", "hip_z_m"):
+                self.assertTrue(math.isfinite(float(row[key])), (index, key))
+
     def test_git_boundaries(self):
         # Probe hypothetical paths without creating weights or modifying the index.
         private = {
