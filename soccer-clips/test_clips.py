@@ -1,0 +1,73 @@
+"""Check the delivered soccer files locally with ffprobe and FFmpeg."""
+
+import csv
+import hashlib
+import json
+import logging
+import subprocess
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LOG = logging.getLogger(__name__)
+
+
+class ClipTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with (ROOT / "manifest.csv").open(encoding="utf-8", newline="") as stream:
+            cls.rows = list(csv.DictReader(stream))
+
+    def test_inventory(self):
+        # Every file handed to the batch runner must have one matching credit.
+        paths = [row["path"] for row in self.rows]
+        self.assertEqual(len(paths), 20)
+        self.assertEqual(len({Path(path).stem for path in paths}), len(paths))
+        self.assertEqual(len({row["sha256"] for row in self.rows}), len(paths))
+        for folder, count in (("clips", 18), ("review", 2)):
+            files = [p.relative_to(ROOT).as_posix() for p in (ROOT / folder).glob("*.mp4")]
+            self.assertEqual(len(files), count)
+            self.assertCountEqual(files, [p for p in paths if p.startswith(folder + "/")])
+
+    def test_video_and_metadata(self):
+        for row in self.rows:
+            with self.subTest(clip=row["path"]):
+                path = ROOT / row["path"]
+                self.assertTrue(row["credit"] and row["license"] and row["target"])
+                self.assertTrue(row["source_url"].startswith("https://"))
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row["sha256"])
+                info = json.loads(subprocess.check_output([
+                    "ffprobe", "-v", "error", "-show_streams", "-show_frames",
+                    "-show_entries", "frame=best_effort_timestamp", "-of", "json", str(path),
+                ]))
+                stream, = info["streams"]
+                self.assertEqual(stream["codec_name"], "h264")
+                self.assertEqual(stream["pix_fmt"], "yuv420p")
+                self.assertEqual(stream["sample_aspect_ratio"], "1:1")
+                for size, offset in (("width", "crop_left"), ("height", "crop_top")):
+                    self.assertEqual(stream[size], int(row[size]))
+                    self.assertGreaterEqual(int(row[offset]), 0)
+                    self.assertLessEqual(stream[size] + int(row[offset]), int(row["source_" + size]))
+
+                # An average frame rate can hide gaps. Check every decoded timestamp.
+                n = int(row["frames"])
+                self.assertEqual(len(info["frames"]), n)
+                self.assertEqual(int(row["fps"]), 30)
+                self.assertAlmostEqual(n / 30, float(row["duration_s"]), places=3)
+                self.assertIn(int(row["preview_frame"]), range(n))
+                self.assertAlmostEqual(
+                    float(row["source_end_s"]) - float(row["source_start_s"]), n / 30, places=3
+                )
+                time_base = Fraction(stream["time_base"])
+                for index, frame in enumerate(info["frames"]):
+                    self.assertEqual(frame["best_effort_timestamp"] * time_base, Fraction(index, 30))
+                subprocess.run([
+                    "ffmpeg", "-v", "error", "-xerror", "-i", str(path), "-f", "null", "-"
+                ], check=True)
+                LOG.debug("Decoded %s frames from %s", n, path.name)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    unittest.main()

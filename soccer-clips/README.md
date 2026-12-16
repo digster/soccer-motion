@@ -1,0 +1,56 @@
+# Soccer clips for FlowHMR
+
+Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one player, a steady view and a clear change of direction. For a goalkeeper example, try [17 · Low block](clips/17_keeper_low_block.mp4).
+
+[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv)
+
+Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. Model files, workspaces and 3D renders stay local.
+
+| Folder | Clips | Time | Use |
+| --- | ---: | ---: | --- |
+| [clips](clips/) | 01–18 | 60.70 s | Main batch for automatic processing |
+| [review](review/) | 19–20 | 5.87 s | Check the selected player and inspect the result |
+
+Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and a constant 30 fps. Each excerpt keeps a fixed image window throughout the shot, so the player's movement across the field remains visible. Some cameras pan. The contact sheet uses tighter framing for readability. Source-rate conversion drops or repeats frames as needed, with no generated in-between poses or intentional speed changes.
+
+## Using a separate upstream FlowHMR checkout
+
+With a separate [FlowHMR checkout](https://github.com/flowhmr/flowhmr/blob/main/docs/inference.md) and its V2M environment activated, start at this collection's repository root. Replace the example path with your upstream checkout.
+
+```sh
+clips="$PWD/soccer-clips/clips"
+cd /path/to/FlowHMR && uv run --no-project --python "$CONDA_PREFIX/bin/python" python run_v2m_demo_generation.py "$clips"
+```
+
+Keep camera estimation enabled for this mixed batch. For a separate run on a fixed view such as [12 · Two-foot return](clips/12_two_foot_return.mp4), the CLI also accepts `--static_camera`. The manifest distinguishes fixed views from steady shots with minor drift, handheld shots and pans. These labels are visual estimates.
+
+The [FlowHMR web demo](https://github.com/flowhmr/flowhmr/blob/main/docs/web_demo.md) supports person selection. In clips with teammates, follow the player described in the manifest's `target` column.
+
+- **[19 · Dive and recover](review/19_keeper_dive_recovery.mp4)** — Select the blue goalkeeper. A runner passes behind the net as the keeper goes horizontal. Inspect the landing near 2.03 seconds.
+- **[20 · Touchline sprint](review/20_touchline_sprint.mp4)** — Follow the red shirt and white socks through the overlap with a neon-green shirt. Check for an identity switch during the pan.
+
+## Selection and checks
+
+The set covers cone work, feints, stepovers, passing, striking, aerial control, a header, a throw-in, off-ball running and goalkeeping. Some athletes appear in multiple clips. Clips 11–14 come from a football-tennis drill. The ball can leave the picture after contact.
+
+I inspected source footage and the trimmed videos. An independent Apple Vision body-pose check found at least one pose in all 1,821 main frames and 175 of 176 review frames. The missing detection was zero-based frame 61 of clip 19. This check can include other people and does not verify continuous identity, joint accuracy or 3D reconstruction.
+
+Each CSV row gives a relative path, player cue, action, camera type, technical details, pose count, credit, license, source window, crop and SHA-256 digest. Preview frame numbers start at zero. Times are seconds, and the nominal source end is exclusive. Source times for the football-tennis clips refer to the Commons file. The output dimensions and top-left offsets define the crop in source pixels.
+
+Run `uv run --no-project python test_clips.py -v` here with FFmpeg and ffprobe on the path to check inventory, digests, frame timing, crop bounds and full decoding. The checks use the Python standard library and do not repeat pose estimation.
+
+## Footage credits
+
+All excerpts were trimmed, muted and re-encoded. The framing was cropped where useful. Preview stills are cropped further. Keep the credits and license links with the clips and their previews.
+
+| Clips | Source and creator | Terms |
+| --- | --- | --- |
+| 01, 04–06 | [Finten im Fußball – Körpertäuschung und Übersteiger](https://hubbs.schule/mediathek/finten-im-fussball-koerpertaeuschung-und-uebersteiger), Andreas Maier and P-Seminar 2024/25, Celtis-Gymnasium Schweinfurt | These edited clips and corresponding stills retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
+| 02, 03, 08 | [All-Star Soccer Tour](https://www.dvidshub.net/video/1014555/b-roll-us-and-uk-soldiers-participate-armed-forces-entertainment-all-star-soccer-tour), Staff Sgt. Olivia Lauer, U.S. Army V Corps | DVIDS public domain label |
+| 07, 16 | [Fußball – Flachpass mit der Innenseite](https://hubbs.schule/mediathek/fussball-flachpass-mit-der-innenseite), P-Seminar Lehrvideos für den Sportunterricht, Rhön-Gymnasium Bad Neustadt an der Saale | HubbS links to [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/). The end card names [CC BY 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). The soundtrack is omitted. |
+| 09 | [All-Marine Men’s Championship Soccer Team](https://www.dvidshub.net/video/1000781/2026-armed-forces-all-marine-mens-championship-soccer-team-b-roll), Cpl. Joshua Munsen, Marine Corps Base Quantico | DVIDS public domain label |
+| 10, 15, 17, 18, 20 | [Soccer during KATUSA Friendship week](https://www.dvidshub.net/video/1011116/soccer-during-katusa-friendship-week-broll), Min Hoh Choi, 2nd Infantry Division/ROK-U.S. Combined Division | DVIDS public domain label |
+| 11–14 | [Football Tennis](https://commons.wikimedia.org/wiki/File:Football_Tennis.webm), PK17 Football (PredatorKnuckles17) UK HD | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 19 | [TLW2026 Soccer Tournament](https://www.dvidshub.net/video/1032101/tlw2026-soccer-tournament), Pfc. Jose Nunez, 25th Infantry Division | DVIDS public domain label |
+
+[DVIDS usage guidance](https://www.dvidshub.net/about/copyright) covers privacy, publicity, trademarks and third-party rights. The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement.
