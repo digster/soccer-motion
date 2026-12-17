@@ -2,9 +2,11 @@
 import base64
 import csv
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -62,6 +64,8 @@ class FeedbackTests(unittest.TestCase):
     def test_original_footage_and_credits(self):
         with (HERE / "manifest.csv").open(newline="") as file:
             rows = list(csv.DictReader(file))
+        with (PAGE / "footage.csv").open(newline="") as file:
+            rows.extend(csv.DictReader(file))
         self.assertEqual(len(self.data["references"]), len(rows))
         for row in rows:
             ref = self.data["references"][Path(row["path"]).stem[:2]]
@@ -72,6 +76,27 @@ class FeedbackTests(unittest.TestCase):
             self.assertEqual(len(ref["track"]), ref["frames"])
             self.assertTrue(all(0 <= x <= int(row["width"]) and 0 <= y <= int(row["height"])
                                 and size > 0 for x, y, size in ref["track"]))
+
+    def test_comparison_files(self):
+        with (PAGE / "footage.csv").open(newline="") as file:
+            rows = list(csv.DictReader(file))
+        paths = [HERE / row["path"] for row in rows]
+        self.assertCountEqual(paths, (PAGE / "footage").glob("*.mp4"))
+        hashes = set()
+        for row, path in zip(rows, paths):
+            with self.subTest(clip=path.name):
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                self.assertEqual(digest, row["sha256"])
+                self.assertNotIn(digest, hashes)
+                hashes.add(digest)
+                info = subprocess.check_output([
+                    "ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)])
+                stream, = json.loads(info)["streams"]
+                self.assertEqual((stream["codec_name"], stream["avg_frame_rate"]), ("h264", "30/1"))
+                for prop, field in (("width", "width"), ("height", "height"), ("nb_frames", "frames")):
+                    self.assertEqual(int(stream[prop]), int(row[field]))
+                self.assertTrue(row["credit"] and row["source_title"])
+                self.assertGreaterEqual(float(row["source_start_s"]), 0)
 
     def test_frame_citations(self):
         notes = assignment("notes.js", "NOTES")

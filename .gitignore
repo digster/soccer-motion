@@ -64,8 +64,9 @@ exports/
 *.webm
 *.mp4
 
-# The 20 credited inputs and two small annotated fixtures ship with the tests.
+# Credited inputs, comparison excerpts and two annotated fixtures ship with the tests.
 !/soccer-clips/clips/*.mp4
 !/soccer-clips/review/*.mp4
+!/soccer-clips/feedback/footage/*.mp4
 !/soccer-clips/flowhmr/stepover-tracking.mp4
 !/soccer-clips/mediapipe/stepover-pose.mp4

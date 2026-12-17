@@ -45,6 +45,27 @@ def snapshot(root):
     return result
 
 
+def comparison_clips():
+    """Follow the reviewed player even when the detector loses them in a crowd."""
+    refs = {}
+    for row in rows("feedback/footage.csv"):
+        key = Path(row["path"]).stem[:2]
+        count = int(row["frames"])
+        # Editors mark the centre and span on a common 640 px wide preview.
+        # Interpolate in source time before converting back to video pixels.
+        marks = np.array(json.loads(row["framing"]))
+        if (marks[0, 0] != 0 or marks[-1, 0] != count - 1 or
+                np.any(np.diff(marks[:, 0]) <= 0) or key in refs):
+            raise ValueError(f"Invalid framing or duplicate clip {key}")
+        coords = np.stack([np.interp(np.arange(count), marks[:, 0], values)
+                           for values in marks[:, 1:].T], axis=1)
+        track = np.rint(coords * int(row["width"]) / 640).astype(int).tolist()
+        refs[key] = {k: row[k] for k in ("path", "action", "target", "source_url", "credit",
+                                         "license", "terms_url", "source_title", "source_start_s")}
+        refs[key].update(track=track, frames=count, fps=int(row["fps"]))
+    return refs
+
+
 def references():
     # Sample only framing metadata. The viewer plays the existing videos directly.
     entries = queue()
@@ -63,7 +84,10 @@ def references():
         refs[key] = {k: row[k] for k in ("path", "action", "target", "source_url", "credit",
                                          "license", "terms_url", "source_title")}
         refs[key].update(track=track, frames=len(boxes), fps=int(row["fps"]))
-    return refs
+    extra = comparison_clips()
+    if refs.keys() & extra.keys():
+        raise ValueError("Comparison ID collides with a motion study")
+    return refs | extra
 
 
 def main():
