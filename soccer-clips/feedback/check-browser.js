@@ -5,10 +5,12 @@ async page => {
   const check = (ok, message) => { if (!ok) throw Error(message); };
   const button = name => page.getByRole("button", { name, exact: true });
   const read = id => page.locator("#" + id).textContent();
-  await page.setViewportSize({width: 390, height: 844});
+  await page.setViewportSize({width: 320, height: 710});
   await page.goto(page.url().split("#")[0] + "#shot");
   await page.reload();
   await page.getByRole("heading", {name: "Shot", exact: true}).waitFor({timeout: 4000});
+  check(await page.locator(".brand").evaluate(el => el.clientHeight <= 34), "Mobile header wraps");
+  await page.setViewportSize({width: 390, height: 844});
   await button("Browse animations").click();
   const search = page.getByRole("searchbox");
   await search.fill("clip 19");
@@ -35,6 +37,24 @@ async page => {
   await button("Gaps").click();
   check(await read("total") === "13", "Missing reference filter");
   await button("All").click();
+  // Check physical units independently of frame labels. These two figures
+  // come from forward kinematics on the original 60 Hz Shot example.
+  await page.getByRole("link", {name: "Shot, Direct match", exact: true}).click();
+  await button("F116").click({timeout: 3000});
+  await page.locator("#technical summary").click();
+  await button("Pin F116").waitFor({timeout: 3000});
+  const toes = page.getByRole("row", {name: /Right toe/});
+  const values = await toes.locator("td").allTextContents();
+  check(values[0] === "56" && values[1] === "3", "Shot toe heights " + values);
+  await page.getByRole("link", {name: "Planted foot, Direct match"}).click();
+  await button("F46").click({timeout: 3000});
+  await button("Pin F46").click({timeout: 3000});
+  await button("F51").click({timeout: 3000});
+  const ankle = page.getByRole("row", {name: /Right ankle/});
+  check((await ankle.locator("td").allTextContents())[2] === "37", "Planted ankle displacement");
+  await page.locator("#events button").first().click();
+  check(await read("simFrame") === "F43", "Strike event");
+  await page.locator("#technical summary").click();
   const links = await page.locator("nav a").all();
   check(links.length === 54, "Missing animation");
   let videos = 0, jumps = 0;

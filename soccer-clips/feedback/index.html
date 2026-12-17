@@ -25,7 +25,7 @@
     <span class="section-name">Animation feedback</span>
     <div class="actions">
       <button id="guide" data-icon="help" aria-label="Review guide"><span>Guide</span></button>
-      <button id="copy" data-icon="copy">Copy feedback</button>
+      <button id="copy" data-icon="copy" aria-label="Copy feedback"><span>Copy feedback</span></button>
     </div>
   </header>
   <div class="workspace">
@@ -123,10 +123,24 @@
         </div>
       </article>
       <details id="technical">
-        <summary data-icon="layers">Animation layers and source</summary>
+        <summary data-icon="layers">Animation layers, measurements and source</summary>
         <div class="detail-grid">
-          <section><h3 class="overline">Active layers <span id="at"></span></h3><div id="layers"></div></section>
-          <section><h3 class="overline">Recorded example</h3><div id="metadata"></div></section>
+          <section>
+            <h3 class="overline">Active layers <span id="at"></span></h3><div id="layers"></div>
+            <div class="measure">
+              <h3 class="overline">Joint heights · cm</h3>
+              <button id="pin" aria-pressed="false"></button>
+            </div>
+            <table aria-label="Simulation joint heights and horizontal movement in centimeters">
+              <thead><tr><th>Joint</th><th id="from"></th><th id="to"></th><th>Horizontal</th></tr></thead>
+              <tbody id="joints"></tbody>
+            </table>
+            <p>Heights are measured from the pitch to each simulated joint. Negative values are below ground. Horizontal distance is the change in position between the two frames. Pin a frame and use ← or → to compare it with another.</p>
+          </section>
+          <section>
+            <h3 class="overline">Recorded example</h3><div id="metadata"></div>
+            <div id="match"><h3 class="overline">Match events</h3><div id="events"></div></div>
+          </section>
         </div>
       </details>
       <details id="credit">

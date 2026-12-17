@@ -8,7 +8,7 @@ window.createPlayer = async function createPlayer(canvas, M) {
   const S = { t: 0, cam: "side", others: true, bones: false, ghosts: false };
   const view = { yaw: 0, pitch: .17, dist: 3.85, target: [0, .95, 0] };
   const figuresNow = [];
-  let current;
+  let current, joints;
   const bytesOf = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   async function gunzip(b64) {
     const stream = new Blob([bytesOf(b64)]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -393,6 +393,7 @@ window.createPlayer = async function createPlayer(canvas, M) {
       ball = [0, 1, 2].map((k) => current.ball[f0 * 3 + k] + (current.ball[f1 * 3 + k] - current.ball[f0 * 3 + k]) * a);
       pitch = M.matches[current.clip.match].pitch;
       const me = figuresNow[0].posed;
+      joints = me.pos;
       ring = me.root;
       view.target = [me.root[0], .95, me.root[1]];
     } else return;
@@ -514,6 +515,7 @@ window.createPlayer = async function createPlayer(canvas, M) {
     resize();
     const ctx = canvas.getContext('2d'), { width, height } = canvas;
     const p = posed(current.figs[0], S.t, newPosed());
+    joints = p.pos;
     const project = ([x, y, z]) => {
       x -= p.root[0]; z -= p.root[1];
       const sc = height / (view.dist * .69);
@@ -570,6 +572,11 @@ window.createPlayer = async function createPlayer(canvas, M) {
   }
   return {
     decode, angle, webgl: !!gl,
+    // Reuse the positions that actually drew the frame. Each pose gets a
+    // fresh array, so the inspector can safely hold a reference to a pin.
+    joints(frame = S.t) {
+      return frame === S.t ? joints : posed(current.figs[0], frame, newPosed()).pos;
+    },
     select(clip, frame, preset) { current = clip; S.t = frame; angle(preset); },
     show(frame) { S.t = frame; draw(); },
     toggle(key) { S[key] = !S[key]; draw(); return S[key]; },

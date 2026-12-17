@@ -207,11 +207,50 @@
     crop();
   };
 
+  // Measure in the pitch coordinate system. Screen-space motion would
+  // disappear under the follow camera and change when the user orbits.
+  const jointNames = {
+    pelvis: "Pelvis", head: "Head", "hand.l": "Left hand", "hand.r": "Right hand",
+    "shin.l": "Left knee", "shin.r": "Right knee", "foot.l": "Left ankle",
+    "foot.r": "Right ankle", "toes.l": "Left toe", "toes.r": "Right toe",
+  };
+  const jointRows = Object.entries(jointNames).map(([name, label]) => {
+    const row = make("tr"), cells = [make("td"), make("td"), make("td")];
+    row.append(make("th", label), ...cells);
+    $("joints").append(row);
+    return {index: data.skeleton.findIndex(j => j.name === name), cells};
+  });
+  let pin;
+  function measurements(f) {
+    const from = pin?.frame ?? Math.max(0, f - 1);
+    const before = pin?.joints ?? viewer.joints(from), current = viewer.joints();
+    $("from").textContent = "F" + from;
+    $("to").textContent = "F" + f;
+    $("pin").textContent = pin ? "Unpin F" + from : "Pin F" + f;
+    $("pin").setAttribute("aria-pressed", !!pin);
+    for (const {index, cells} of jointRows) {
+      const a = before[index], b = current[index];
+      const horizontal = Math.hypot(a[0] - b[0], a[2] - b[2]);
+      [a[1], b[1], horizontal].forEach((meters, i) => {
+        const cm = Math.round(meters * 100);
+        cells[i].textContent = cm;
+        cells[i].classList.toggle("below", cm < 0);
+      });
+    }
+  }
+  $("pin").onclick = () => {
+    if (!decoded) return;
+    jump(tick);
+    pin = pin ? null : {frame: simFrame(), joints: viewer.joints()};
+    measurements(simFrame());
+  };
+
   function phase(lane, f) {
     return lane.phases[lane.p[f] - 1] || "";
   }
   function percent(lane, f) {
-    return Math.round(100 * lane.w[f] / 255);
+    const amount = 100 * lane.w[f] / 255;
+    return amount > 0 && amount < 1 ? "<1" : Math.round(amount);
   }
   function updateLayers(f) {
     const lane = decoded.lanes.find(l => l.movement === active);
@@ -219,6 +258,7 @@
     $("phase").textContent = text[0].toUpperCase() + text.slice(1);
     $("phase").title = selected.name + " · " + text;
     if (!$("technical").open) return;
+    measurements(f);
     $("at").textContent = "· F" + f;
     const rows = [];
     for (const lane of decoded.lanes) {
@@ -333,7 +373,10 @@
   function details() {
     const {clip} = decoded;
     const fragment = "#" + slug();
-    $("original").href = location.protocol === "file:" ? review() : github + "docs/animations/index.html";
+    const local = location.protocol === "file:";
+    const codeRef = selected.code[0];
+    $("original").href = local ? review() : github + codeRef.file + "#L" + codeRef.line;
+    $("original").replaceChildren(icon("external"), local ? "Original review" : "Animation code");
     $("original").title = "Soccer Sim · " + fragment;
     $("metadata").replaceChildren(
       make("p", "Soccer Sim " + fragment + " · Example " + selected.example + " · " + clip.caption),
@@ -348,6 +391,15 @@
     $("metadata").append(code);
     if (selected.tunables.length) {
       $("metadata").append(make("p", selected.tunables.map(item => item.key + " = " + item.value + " " + item.unit).join(" · ")));
+    }
+    $("match").hidden = !clip.marks.length;
+    $("events").replaceChildren();
+    for (const mark of clip.marks) {
+      const entry = make("p"), button = make("button", "F" + mark.frame);
+      button.className = "jump";
+      button.onclick = () => { jump(mark.frame); window.scrollTo(0, 0); };
+      entry.append(button, " ", mark.text);
+      $("events").append(entry);
     }
     $("credit").hidden = !ref;
     if (!ref) return;
@@ -372,6 +424,7 @@
     if (request !== ticket) return; // A second navigation can finish decoding first.
     active = id;
     selected = move;
+    pin = null;
     decoded = recording;
     note = notes[id];
     ref = data.references[note.clip];

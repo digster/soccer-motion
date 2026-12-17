@@ -176,8 +176,8 @@ window.NOTES={
     "camera": "front",
     "cue": "Support",
     "title": "Check the free boot against the floor",
-    "sim": "The stop changes from on it to lunging onto it at F37. By F42 the left toe joint is about 8 cm below the pitch while the shot is winding up.",
-    "film": "In the front stepover the left shoe looks planted at F56. The ball hides part of the right shoe. This supports a balance check, not a claim that the sole stops the ball.",
+    "sim": "The stop changes from “on it” to “lunging onto it” at F37. By F42 the left toe joint is about 8 cm below the pitch while the shot is winding up.",
+    "film": "In the front stepover the left shoe looks planted at F56. The ball hides part of the right shoe. Use this clip to check balance. The actual sole stop remains unverified.",
     "change": "Inspect the planted boot separately from the foot pursuing the ball. Limit pelvis travel when the planted toe reaches the surface. Capture an actual sole stop before tuning pressure on the ball."
   },
   "thigh-trap": {
@@ -188,7 +188,7 @@ window.NOTES={
     "camera": "front",
     "cue": "Control",
     "title": "Leave room for the support change",
-    "sim": "The thigh rises through F61 and the trap enters taken at F62. The left knee changes height by roughly 16 cm at F57 on the way up.",
+    "sim": "The thigh rises through F61 and the trap enters the “taken” phase at F62. The left knee changes height by roughly 16 cm at F57 on the way up.",
     "film": "The near player raises the right leg on left support at F44–48, shifts weight, then uses the other leg at F65–68. The exact contact surface is hidden.",
     "change": "Smooth the knee lift and let the receiving foot return under the hips before a second action. Check a right-to-left return without assuming the first touch was on the thigh."
   },
@@ -284,7 +284,7 @@ window.NOTES={
     "camera": "front",
     "cue": "Attempt",
     "title": "Use the match result to distinguish a miss",
-    "sim": "The layer calls F49–63 met, yet the goal marker is at F55. This recording shows a chest-height attempt without a successful hold.",
+    "sim": "The phase reads “met” at F49–63. The match records a goal at F55. This recording shows a chest-height attempt without a successful hold.",
     "film": "Find a front-on catch at chest height and a second shot that gets past the gloves. Neither the aerial control drill nor the low block shows this catch.",
     "change": "Review the elbows on the miss and check that the arms do not cradle an absent ball. Add a successful catch beside this example before judging the closing motion."
   },
@@ -321,7 +321,7 @@ window.NOTES={
     "cue": "Reach",
     "title": "Smooth the hand target during flight",
     "sim": "The right hand jumps from about 88 to 169 cm at F42–43. The parry is recorded later at F51 while hands-to-ball is active.",
-    "film": "The blue keeper extends both arms during F25–40 and reaches out before landing. This lower dive shows the sequence, not the required height of a middle dive.",
+    "film": "The blue keeper extends both arms during F25–40 and reaches out before landing. Use this lower dive for the sequence. The required height of a middle dive remains open.",
     "change": "Ease the hand target in across the existing flight. Inspect F41–45 on both arms. Keep the parry at F51 and verify against a waist-height save when available."
   },
   "dive-high": {
@@ -368,7 +368,7 @@ window.NOTES={
     "camera": "front",
     "cue": "Knee down",
     "title": "Keep a base of support under the gather",
-    "sim": "The gather switches to up with it at F47. The right knee is about 7 cm above the pitch and the hands about 12 cm high. By F54 both toe joints are below the pitch.",
+    "sim": "The gather switches to “up with it” at F47. The right knee is about 7 cm above the pitch and the hands about 12 cm high. By F54 both toe joints are below the pitch.",
     "film": "The block shows the right knee down at F100 and the left boot underneath the body by F120. The ball bounces away, so the hand brace belongs to the loose-ball case.",
     "change": "For a gather that keeps the ball, use the planted boot and knee to raise the trunk. Remove the toe dip before the hands reach the chest."
   },
@@ -380,7 +380,7 @@ window.NOTES={
     "camera": "side",
     "cue": "Roll",
     "title": "Check the delivery against the release event",
-    "sim": "The let go phase runs from F47 through F53 and the match marks the roll at F54. The right toe is about 14 cm below the pitch at F40.",
+    "sim": "The “let go” phase runs from F47 through F53 and the match marks the roll at F54. The right toe is about 14 cm below the pitch at F40.",
     "film": "Film a keeper rolling the ball along the turf from one knee. The two-handed throw-in releases above the head and cannot verify a low delivery.",
     "change": "Check the supporting toe through the backswing and keep the palm behind the ball until it leaves. Compare the ball velocity across F53–55."
   },
@@ -453,7 +453,7 @@ window.NOTES={
     "cue": "Side change",
     "title": "Check the shoulder switch against the opponent",
     "sim": "The brace is on Red 3’s right at F36–48 and on the left at F55–74. The change happens after only six frames without a brace.",
-    "film": "Capture a shoulder-to-shoulder contest from the front with a clear view of the athletes separating. Clip 20 shows an overlap in the image, not verified body contact.",
+    "film": "Capture a shoulder-to-shoulder contest from the front with a clear view of the athletes separating. In clip 20 the players overlap in the image. Physical contact is unclear.",
     "change": "Use the other player’s position to test the change of side. Look for a neutral shoulder between contacts and continuous stride timing underneath."
   },
   "celebrate": {
@@ -536,8 +536,8 @@ window.NOTES={
     "camera": "front",
     "cue": "Wide stance",
     "title": "Keep the guard distinct from the keeper set",
-    "sim": "Blue 2 guards a restart through F19. The pelvis stays about 91–94 cm high, which gives this pose a shallower stance than the keeper’s.",
-    "film": "The keeper in the low block widens the stance before dropping at F85. This is useful for how weight moves between the feet, not for a defender’s exact depth.",
+    "sim": "Blue 2 guards a restart through F19. The pelvis stays about 91–95 cm high, which gives this pose a shallower stance than the keeper’s.",
+    "film": "The keeper in the low block widens the stance before dropping at F85. This shows how weight moves between the feet. A defender’s exact depth remains uncertain.",
     "change": "Retain the higher defender stance. Test a wide first step without crossing the feet and avoid copying the glove position from the keeper."
   },
   "tired": {
@@ -572,7 +572,7 @@ window.NOTES={
     "camera": "side",
     "cue": "Plant",
     "title": "Release the heel before the support foot travels",
-    "sim": "Red 4’s right ankle holds its ground through F46. During the taper at F47–51 it moves about 37 cm horizontally while staying low. The trace still reads held.",
+    "sim": "Red 4’s right ankle holds its ground through F46. By F51 the ankle has moved 37 cm horizontally from that position while staying low. The phase still reads “held” as the weight fades.",
     "film": "Black 8 plants the left boot at F86–89 and passes with the right at F90–92. The boot pivots into the turn. F91 nearly repeats F90.",
     "change": "Keep the contact anchor until the load transfers. Roll onto the toe or lift the heel before the ankle moves away. Check the fade of plant-foot with the ball as a fixed landmark."
   },
@@ -596,7 +596,7 @@ window.NOTES={
     "camera": "side",
     "cue": "Lead leg",
     "title": "Keep the lead leg reachable during the get-up",
-    "sim": "The slide-leg layer switches to on the ball his, down at F104. At F110 the right toe is about 46 cm below the pitch. That is a rig-space problem even without a film match.",
+    "sim": "The slide-leg layer switches to “on the ball his, down” at F104. At F110 the right toe is about 46 cm below the pitch. The joint position alone is enough to flag a ground contact issue.",
     "film": "Capture a won slide in which the ball stays near the boot through recovery. A goalkeeper reaching with a glove has a different contact chain.",
     "change": "Release or shorten the foot target when the pelvis starts turning under the player. Check the toe plane across F103–119 and confirm the ball stays in reach."
   },
