@@ -1,0 +1,67 @@
+// Run with playwright-cli run-code --filename after opening the local page.
+// Use a real browser so the checks include MP4 decoding, hash routing and
+// keyboard defaults such as Enter activating the newly focused menu button.
+async page => {
+  const check = (ok, message) => { if (!ok) throw Error(message); };
+  const button = name => page.getByRole("button", { name, exact: true });
+  const read = id => page.locator("#" + id).textContent();
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto(page.url().split("#")[0] + "#shot");
+  await page.reload();
+  await page.getByRole("heading", {name: "Shot", exact: true}).waitFor({timeout: 4000});
+  await button("Browse animations").click();
+  const search = page.getByRole("searchbox");
+  await search.fill("clip 19");
+  await search.press("Enter");
+  await page.waitForURL("**/index.html#dive-low", {timeout: 3000});
+  check(!await page.locator("aside").isVisible(), "Enter must close the mobile library");
+  await page.getByRole("heading", {name: "Low dive", exact: true}).waitFor();
+  check((await read("family")).includes("Example 3"), "Wrong keeper example");
+  await button("F43").click();
+  check(await read("simFrame") === "F43", "Simulation citation did not seek");
+  await page.keyboard.press("ArrowRight");
+  check(await read("simFrame") === "F44", "Step failed");
+  await page.keyboard.press("c");
+  check(await read("simFrame") === "F58" && await read("filmFrame") === "F46", "Cue alignment");
+  await button("Play").click();
+  await page.waitForFunction(() => document.querySelector("video").currentTime > 1.65);
+  await button("Pause").click();
+  await button("Full frame").click();
+  await button("Follow player").click();
+
+  await page.setViewportSize({width: 1360, height: 900});
+  await search.fill("not a movement");
+  await button("Clear filters").click();
+  await button("Gaps").click();
+  check(await read("total") === "13", "Missing reference filter");
+  await button("All").click();
+  const links = await page.locator("nav a").all();
+  check(links.length === 54, "Missing animation");
+  let videos = 0, jumps = 0;
+  for (const link of links) {
+    const name = await link.textContent();
+    await link.click();
+    await page.getByRole("heading", { name, exact: true, level: 1 }).waitFor({timeout: 4000});
+    const paired = await page.locator("#footage").isVisible();
+    if (paired) {
+      await page.waitForFunction(() => {
+        const v = document.querySelector("video");
+        return v.readyState >= 2 && !v.seeking;
+      }, null, {timeout: 3500});
+      const actual = await page.locator("video").evaluate(v => Math.floor(v.currentTime * 30));
+      check(await read("filmFrame") === "F" + actual, name + " video frame");
+      videos++;
+    }
+    for (const citation of await page.locator("article .jump").all()) {
+      const frame = (await citation.textContent()).split("–")[0];
+      const isFilm = await citation.evaluate(el => !!el.closest("#film"));
+      await citation.click();
+      check(await read(isFilm ? "filmFrame" : "simFrame") === frame, name + " jump " + frame);
+      jumps++;
+    }
+    check(await page.locator("#error").isHidden(), name + " error");
+    check(await page.evaluate(() => document.body.scrollWidth <= innerWidth), name + " overflow");
+  }
+  check(videos === 41, "Missing video pair");
+  return { animations: links.length, videos, jumps };
+}

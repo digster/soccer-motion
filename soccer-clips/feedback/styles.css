@@ -1,0 +1,231 @@
+:root {
+  --bg: #0d1112;
+  --panel: #161b1d;
+  --rule: #2b3335;
+  --text: #f3f6f5;
+  --dim: #a5b0b2;
+  --lime: #c0f671;
+  --sky: #87cafa;
+  --orange: #edbd85;
+  --mono: Menlo, "SFMono-Regular", Consolas, monospace;
+  --head: 66px;
+  --sidebar: clamp(246px, 20vw, 295px);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+[hidden] { display: none !important }
+a { text-decoration: none; color: inherit }
+a:hover { color: var(--lime) }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: none }
+button, select, summary, input[type=range] { cursor: pointer }
+button, .link, summary, .brand, .actions, .overline, .library-title, .search, .title, .browse,
+.stepper, .plate, .panel-controls, .options, .bar, h2, .intro, header { display: flex; align-items: center; gap: 8px }
+button { justify-content: center; padding: 7px; font-weight: 500; border-radius: 7px; white-space: nowrap }
+button:hover, .select:hover, nav a:hover { background: #ffffff0d; color: white }
+button:disabled { opacity: .4; cursor: default }
+button[aria-pressed=true] { color: var(--lime) }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+svg { flex-shrink: 0 }
+header { height: var(--head); position: sticky; top: 0; z-index: 4; padding: 0 2.1%; background: #111618; border-bottom: 1px solid var(--rule) }
+.brand { font-size: 20px; font-weight: 730; letter-spacing: -.7px }
+.brand svg { color: var(--lime) }
+.section-name { padding-left: 20px; margin-left: 12px; border-left: 1px solid #41494b; color: #bcc5c6 }
+.actions { margin-left: auto; gap: 20px; font-size: 13px }
+#guide { color: #c3cccf }
+#copy, #play { background: var(--lime); color: #152009; font-weight: 650 }
+#copy { padding: 9px 15px; border-radius: 8px }
+#copy:hover, #play:hover { background: #d7ff9b }
+#menu, #close, #shade { display: none }
+
+/* The library scrolls separately so stepping between examples keeps the viewer in place. */
+.workspace { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr) }
+aside { display: flex; flex-direction: column; position: sticky; top: var(--head); height: calc(100dvh - var(--head)); background: #111618; border-right: 1px solid var(--rule) }
+.tools { padding: 24px 17px 15px; border-bottom: 1px solid var(--rule) }
+.library-title { font-size: 17px; font-weight: 620; letter-spacing: -.3px }
+#total { color: #bec7ca; background: #252c2d; padding: 3px 6px; border-radius: 6px; font: 12px var(--mono) }
+.search { padding: 0 10px; height: 37px; background: var(--bg); border-radius: 8px; border: 1px solid #303939; color: var(--dim); margin: 15px 0 13px }
+.search:focus-within { border-color: var(--lime) }
+.search input { width: 100%; min-width: 0; font-size: 13px; outline: none; padding: 0; color: var(--text) }
+.search input::placeholder { color: #8e9a9e }
+kbd { border: 1px solid #394345; border-radius: 4px; text-align: center; font: 12px var(--mono); padding: 2px 5px }
+#filters { display: flex; gap: 3px; justify-content: space-between }
+#filters button { padding: 5px 7px; font-size: 12px; color: var(--dim); border-radius: 6px }
+#filters [aria-pressed=true] { color: var(--text); background: #303839 }
+nav { padding: 0 12px 24px; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #364043 transparent; scrollbar-width: thin }
+summary { list-style: none; user-select: none; font-weight: 550 }
+summary::-webkit-details-marker { display: none }
+summary::after, .select::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 3px 3px auto }
+details:not([open]) summary::after { transform: rotate(-45deg); margin-bottom: 0 }
+nav summary { font-size: 12px; padding: 19px 7px 8px; color: var(--dim); font-weight: 600 }
+nav summary span { color: #91a0a3; font-size: 11px }
+nav a { padding: 8px 11px; font-size: 13px; line-height: 1.45; color: #d5dddf; border-radius: 7px; display: flex; align-items: center; gap: 8px; margin: 1px 0 }
+.direct { --dot: var(--lime) }
+.related { --dot: var(--sky) }
+.unpaired { --dot: var(--orange) }
+nav a::after, dt::before, #kind::before, .plate b::before { display: inline-block; content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); flex: 0 0 auto }
+nav a::after { margin-left: auto; opacity: .8 }
+nav a[aria-current] { color: var(--lime); background: #273522; box-shadow: inset 3px 0 var(--lime); font-weight: 600 }
+nav p { padding: 20px 6px 8px; color: var(--dim) }
+
+/* Comparison and transport */
+main { width: 100%; max-width: 1420px; margin: 0 auto; padding: 25px clamp(22px, 2.9vw, 56px) 40px; min-width: 0 }
+.intro { justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap }
+.overline { text-transform: uppercase; color: var(--dim); font-size: 11px; font-weight: 650; letter-spacing: 1.35px }
+h1 { font-size: clamp(29px, 2.45vw, 39px); font-weight: 650; line-height: 1.15; letter-spacing: -.04em }
+.title { margin-top: 5px; gap: 14px; flex-wrap: wrap }
+#kind { border-radius: 30px; font-size: 12px; color: var(--dot); background: color-mix(in srgb,var(--dot) 10%,transparent); padding: 4px 10px; gap: 6px }
+.browse { gap: 21px; color: #c5cfd2; font-size: 13px }
+.link { flex-direction: row-reverse; gap: 6px }
+.link svg { width: 15px }
+.stepper { font: 12px var(--mono); gap: 6px; border: 1px solid var(--rule); padding: 2px; border-radius: 8px }
+.stepper svg { width: 15px; height: 15px }
+#comparison, article { border: 1px solid var(--rule); background: var(--panel); border-radius: 15px; overflow: hidden }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--bg); border-bottom: 1px solid var(--rule) }
+.panel { min-width: 0; background: #1b2123 }
+.stage { position: relative; height: clamp(270px, min(26vw, 38vh), 438px); overflow: hidden; background: #090c0d }
+canvas { width: 100%; height: 100%; cursor: grab; touch-action: none }
+canvas:active { cursor: grabbing }
+video { position: absolute; inset: 0 auto auto 0; pointer-events: none; transform-origin: top left }
+.plate { position: absolute; inset: 0 0 auto; padding: 14px 16px 24px; color: #fff; background: linear-gradient(#0009,transparent); pointer-events: none; text-shadow: 0 1px 3px #0008 }
+.plate b { font-size: 13px; font-weight: 600 }
+.plate b::before { background: var(--lime); margin: 0 8px 2px 0; width: 7px; height: 7px }
+#footage b::before { background: var(--sky) }
+.plate small { font: 11px var(--mono); color: #ffffffde }
+.plate output { font: 12px var(--mono); border-radius: 5px; background: #060b0d99; margin-left: auto; padding: 4px 8px }
+#missing { position: absolute; inset: 36% 10%; text-align: center }
+.panel-controls { padding: 7px 12px 7px 16px; height: 46px; justify-content: space-between; font-size: 13px }
+.panel-controls span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; color: #c6d0d2 }
+.panel-controls button { color: #dae0e1; font-size: 12px; padding: 6px; gap: 6px }
+.panel-controls button svg { width: 16px }
+.options { gap: 3px }
+.select { display: flex; align-items: center; position: relative; border-radius: 6px; background: #ffffff09; font-size: 12px; font-weight: 500 }
+.select::after { position: absolute; right: 9px; pointer-events: none }
+select { appearance: none; padding: 6px 24px 6px 9px; line-height: 18px; border-radius: inherit }
+option { background: var(--panel) }
+#gap { display: flex; flex-direction: column; justify-content: center; padding: 10%; background: #13191b }
+#gap .overline { color: var(--orange); margin-bottom: 12px }
+#gap p { max-width: 40ch; font-size: 16px; color: #d7e1e3; line-height: 1.65 }
+.transport { padding: 10px 18px 15px }
+#ruler { height: 28px; position: relative; background: repeating-linear-gradient(to right,#4b5659 0 1px,transparent 1px 10px) 0 2px / auto 5px no-repeat }
+.rail { position: absolute; top: 13px; height: 4px; left: 6px; right: 6px; border-radius: 2px; background: linear-gradient(to right,var(--lime) var(--progress),#414c50 var(--progress)) }
+.rail::after { content: ""; position: absolute; left: var(--mark); width: 9px; height: 9px; border: 2px solid var(--panel); background: var(--lime); transform: translate(-50%,-34%) rotate(45deg) }
+#scrub { appearance: none; position: absolute; inset: 0; width: 100%; margin: 0; height: 100%; accent-color: var(--lime) }
+#scrub::-webkit-slider-thumb { appearance: none; height: 13px; width: 13px; background: white; border: 2px solid #212822; border-radius: 50% }
+#scrub::-moz-range-thumb { height: 11px; width: 11px; background: white; border: 2px solid #212822; border-radius: 50% }
+.bar { margin-top: 6px }
+#play { width: 37px; height: 37px; border-radius: 50%; margin-right: 4px }
+#clock { font: 12px var(--mono); color: var(--dim); margin-left: 6px }
+#cue { color: var(--lime); font-size: 13px; margin-left: auto; margin-right: 5px }
+#cue svg { width: 14px }
+
+/* Clickable frame citations and supporting evidence */
+article { padding: 21px 24px 24px; margin: 18px 0 }
+h2 { font-size: 20px; font-weight: 620; letter-spacing: -.5px; gap: 10px; line-height: 1.3 }
+h2 svg { color: var(--lime); width: 21px; height: 21px }
+.observations { display: flex; gap: 2.3%; margin-top: 20px }
+.observations section { flex: 1 }
+.observations section + section { padding-left: 2.3%; border-left: 1px solid var(--rule) }
+.observations h3 { margin-bottom: 7px }
+#source { color: var(--sky) }
+.observations section:last-child h3 { color: var(--lime) }
+.observations p, main details p, dialog p, dd { font-size: 14px; line-height: 1.65; color: #ccd4d6 }
+.jump { display: inline; color: #e7edef; padding: 0 2px; font: 12.5px var(--mono); border-radius: 3px; background: #30383b; border-bottom: 1px solid #697478 }
+.jump:hover { color: var(--lime); border-color: currentColor }
+main details { border-bottom: 1px solid var(--rule); padding: 0 6px }
+main summary { padding: 15px 0; color: #cbd3d4; font-weight: 500 }
+main summary:hover { color: white }
+main summary svg { color: #9ca8aa }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6% }
+.detail-grid, #credits { padding: 8px 0 25px; overflow-wrap: anywhere }
+main details p { margin-top: 7px }
+main details a { display: inline-block; color: var(--sky); margin-right: 10px; text-decoration: underline; text-underline-offset: 3px }
+#layers { margin-top: 11px }
+.layer { display: grid; grid-template-columns: 1.25fr 1fr 1fr 42px; align-items: center; gap: 9px; font-size: 12px; padding: 6px 0 }
+.layer span { color: var(--dim) }
+.layer strong { text-align: right; font: 12px var(--mono) }
+progress { width: 100%; accent-color: var(--lime); height: 7px }
+dialog { width: min(540px,94vw); max-height: 90dvh; padding: 28px; border: 1px solid #394243; background: var(--panel); color: var(--text); border-radius: 16px }
+dialog::backdrop { background: #030506bc }
+dialog form { float: right }
+dialog p, dialog h3 { margin: 13px 0 }
+dt { display: flex; align-items: center; gap: 7px; color: var(--dot); font-weight: 600; margin-top: 8px }
+.shortcuts { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 9px; align-items: center; font-size: 13px }
+textarea { width: 100%; background: var(--bg); padding: 10px }
+#toast:not(:empty) { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 9px 18px; border-radius: 9px; background: var(--text); color: var(--bg); font-weight: 600 }
+#error { color: var(--orange); padding: 15px 0 }
+
+@media (max-width: 1100px) {
+  .plate small { display: none }
+  .observations p { font-size: 13px }
+  .panel-controls { padding-inline: 10px }
+  .browse { gap: 12px }
+}
+@media (max-width: 960px) {
+  .workspace { display: block }
+  #menu, #close, #shade { display: flex }
+  #shade { position: fixed; z-index: 5; inset: 0; background: #0009 }
+  #close { margin-left: auto }
+  aside { display: none; position: fixed; top: 0; left: 0; z-index: 6; width: min(320px,91vw); height: 100dvh }
+  aside.visible { display: flex }
+  body:has(.visible) { overflow: hidden }
+  .stage { height: clamp(252px,34vw,340px) }
+  nav a { padding-block: 11px; font-size: 15px }
+  .search input { font-size: 16px }
+}
+@media (max-width: 720px) {
+  :root { --head: 55px }
+  header { padding-inline: 9px 14px; gap: 4px }
+  .section-name, #guide span, #clock { display: none }
+  .brand { font-size: 17px; gap: 5px }
+  .brand svg { width: 27px }
+  .actions { gap: 7px }
+  #copy { padding: 8px 10px; font-size: 12px }
+  main { padding: 20px 12px }
+  .intro { margin-bottom: 13px; position: relative; align-items: flex-start }
+  .intro > div:first-child { width: 100% }
+  .title { gap: 8px; margin-top: 6px }
+  .title h1 { max-width: calc(100% - 112px); font-size: 25px }
+  #family { max-width: calc(100% - 106px); margin-bottom: 13px; font-size: 10px }
+  .stepper { position: absolute; right: 0; top: -7px; gap: 2px; padding: 0; font-size: 11px }
+  .link { font-size: 12px }
+  #kind { font-size: 11px; padding-inline: 7px }
+  .stage { height: clamp(190px,51vw,285px) }
+  .plate { padding: 8px 7px 18px; gap: 4px }
+  .plate b, .plate output { font-size: 10px }
+  .plate b::before { margin: 0 5px 1px 0; width: 5px; height: 5px }
+  .plate output { padding: 2px 4px }
+  .panel-controls { height: auto; padding: 8px 4px 6px; flex-direction: column; gap: 4px; font-size: 11px }
+  .panel-controls span { width: 100%; text-align: center }
+  .panel-controls button { padding: 6px 4px }
+  .options { gap: 0 }
+  .select { font-size: 11px }
+  .select::after { right: 5px }
+  select { padding-inline: 6px 16px }
+  #gap { padding: 8% }
+  #gap p { font-size: 12px; line-height: 1.45 }
+  #gap .overline { font-size: 9px; letter-spacing: 1px }
+  .transport { padding: 6px 10px 11px }
+  .bar { gap: 1px; margin-top: 4px }
+  .bar button { padding: 6px }
+  #cue { font-size: 11px; gap: 4px; margin-right: 0 }
+  #play { height: 33px; width: 33px; margin-right: 3px }
+  #comparison, article { border-radius: 11px }
+  article { padding: 17px; margin-block: 12px }
+  h2 { font-size: 18px; align-items: flex-start }
+  .observations, .detail-grid { display: flex; flex-direction: column; gap: 16px }
+  .observations { margin-top: 16px }
+  .observations section + section { padding: 0; border: 0 }
+  .observations h3 { margin-bottom: 4px }
+  .observations p { font-size: 14px }
+  dialog { padding: 18px }
+  .shortcuts { grid-template-columns: auto 1fr }
+}
+@media (max-width: 390px) {
+  #copy svg, #cue svg, #gap svg { display: none }
+  .panel-controls button { padding-inline: 2px }
+  .bar button { padding: 4px }
+}

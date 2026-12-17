@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Animation feedback · Motion Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath fill='%23c0f671' d='M0 26 13 4h7L7 26zm11 0L24 4h7L18 26zm11 0 9-15 4 7-5 8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="recording.js"></script>
+  <script defer src="notes.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <button id="menu" class="icon" aria-expanded="false" aria-controls="library" aria-label="Browse animations" data-icon="menu"></button>
+    <div class="brand">
+      <svg viewBox="0 0 40 32" width="38" height="32" fill="currentColor" aria-hidden="true">
+        <path d="M0 26 13 4h7L7 26zm11 0L24 4h7L18 26zm11 0 9-15 4 7-5 8z"/>
+        <circle cx="36" cy="26" r="3.2"/>
+      </svg>
+      Motion Lab
+    </div>
+    <span class="section-name">Animation feedback</span>
+    <div class="actions">
+      <button id="guide" data-icon="help" aria-label="Review guide"><span>Guide</span></button>
+      <button id="copy" data-icon="copy">Copy feedback</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <button id="shade" aria-label="Close animations" hidden></button>
+    <aside id="library" aria-label="Animation library">
+      <div class="tools">
+        <div class="library-title">Animations <span id="total"></span>
+          <button id="close" data-icon="close" aria-label="Close library"></button>
+        </div>
+        <label class="search" data-icon="search">
+          <input id="search" type="search" autocomplete="off" aria-label="Find animation or clip" placeholder="Find animation or clip">
+          <kbd>/</kbd>
+        </label>
+        <div id="filters" role="group" aria-label="Footage match"></div>
+      </div>
+      <nav id="list" aria-label="Animations"></nav>
+    </aside>
+    <main>
+      <div class="intro">
+        <div>
+          <div id="family" class="overline"></div>
+          <div class="title"><h1 id="name"></h1><button id="kind" title="How matches are classified"></button></div>
+        </div>
+        <div class="browse">
+          <a id="original" class="link" data-icon="external" target="_blank" rel="noopener">Original review</a>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous animation" data-icon="left"></button>
+            <span id="position"></span>
+            <button id="next" aria-label="Next animation" data-icon="right"></button>
+          </div>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <section id="comparison" aria-label="Synchronized playback">
+        <div class="panels">
+          <div class="panel">
+            <div class="stage">
+              <canvas id="canvas" aria-label="Simulation. Drag to rotate the camera"></canvas>
+              <div class="plate"><b id="simLabel">Simulation</b><small>60 FPS</small><output id="simFrame"></output></div>
+            </div>
+            <div class="panel-controls">
+              <span id="phase"></span>
+              <div class="options">
+                <button id="bones" data-icon="bones" aria-label="Show skeleton" aria-pressed="false" title="Skeleton"></button>
+                <button id="ghosts" data-icon="ghosts" aria-label="Show nearby poses" aria-pressed="false" title="Nearby poses"></button>
+                <button id="others" data-icon="others" aria-label="Show other players" aria-pressed="true" title="Other players" hidden></button>
+                <label class="select"><select id="camera" aria-label="Camera angle">
+                  <option value="side">Side</option><option value="reverse">Reverse</option>
+                  <option value="front">Front</option><option value="behind">Behind</option>
+                  <option value="top">Top</option><option value="wide">Wide</option>
+                </select></label>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="footage">
+            <div class="stage" id="viewport">
+              <video muted playsinline preload="auto" aria-label="Real soccer footage"></video>
+              <div class="plate"><b>Real footage</b><small>30 FPS</small><output id="filmFrame"></output></div>
+              <div id="missing" hidden>Video unavailable. Check the local MP4 in the source details.</div>
+            </div>
+            <div class="panel-controls">
+              <span id="action"></span>
+              <button id="crop" data-icon="expand" title="Toggle between full frame and player crop">Full frame</button>
+            </div>
+          </div>
+          <div id="gap" hidden>
+            <div data-icon="film" class="overline">Reference needed</div>
+            <p id="request"></p>
+          </div>
+        </div>
+        <div class="transport">
+          <div id="ruler">
+            <div class="rail"></div>
+            <input type="range" id="scrub" step="1" aria-label="Playback position">
+          </div>
+          <div class="bar">
+            <button id="play" data-icon="play" aria-label="Play" title="Play / pause (Space)"></button>
+            <button id="back" data-icon="back" aria-label="Previous frame" title="Previous frame (←)"></button>
+            <button id="forward" data-icon="forward" aria-label="Next frame" title="Next frame (→)"></button>
+            <span id="clock"></span>
+            <button id="cue" data-icon="cue" title="Jump to the comparison frame (C)"></button>
+            <button id="loop" data-icon="loop" aria-pressed="true" aria-label="Loop" title="Loop"></button>
+            <label class="select"><select id="speed" aria-label="Playback speed">
+              <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option>
+            </select></label>
+          </div>
+        </div>
+      </section>
+      <article>
+        <h2 data-icon="note"><span id="headline"></span></h2>
+        <div class="observations">
+          <section><h3 class="overline" id="observed">Simulation</h3><p id="sim"></p></section>
+          <section id="evidence"><h3 class="overline" id="source"></h3><p id="film"></p></section>
+          <section><h3 class="overline">Suggested change</h3><p id="change"></p></section>
+        </div>
+      </article>
+      <details id="technical">
+        <summary data-icon="layers">Animation layers and source</summary>
+        <div class="detail-grid">
+          <section><h3 class="overline">Active layers <span id="at"></span></h3><div id="layers"></div></section>
+          <section><h3 class="overline">Recorded example</h3><div id="metadata"></div></section>
+        </div>
+      </details>
+      <details id="credit">
+        <summary data-icon="film">Footage and credit</summary><div id="credits"></div>
+      </details>
+      <noscript>Enable JavaScript to play the recordings and review the feedback.</noscript>
+    </main>
+  </div>
+  <dialog id="help">
+    <form method="dialog"><button data-icon="close" aria-label="Close guide"></button></form>
+    <h2>Review guide</h2>
+    <p>Each review pairs one recorded Soccer Sim example with a coaching note. Select a frame number to pause at the start of that observation. Drag the simulation to orbit the player.</p>
+    <dl id="legend"></dl>
+    <p>Frames start at zero. The diamond aligns one event at 60 and 30 fps. The shorter side holds its first or last frame outside its range. Timing between events can differ.</p>
+    <p>The tracked crop follows the real player. Use Full frame to see the camera movement and surrounding play. Distances in the notes come from simulated joints. The film gives visual evidence of timing and support. Single-camera depth and hidden limbs remain uncertain.</p>
+    <h3 class="overline">Keyboard shortcuts</h3>
+    <div class="shortcuts">
+      <kbd>Space</kbd> Play or pause <kbd>← →</kbd> Step one frame
+      <kbd>Shift ← →</kbd> Step ten frames <kbd>C</kbd> Jump to cue
+      <kbd>/</kbd> Find animation <kbd>Esc</kbd> Close or clear
+    </div>
+  </dialog>
+  <dialog id="manual">
+    <form method="dialog"><button data-icon="close" aria-label="Close"></button></form>
+    <h2>Copy feedback</h2><p>Use your device’s copy command for the selected text.</p>
+    <textarea aria-label="Feedback text" readonly rows="12"></textarea>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
