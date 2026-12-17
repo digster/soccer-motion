@@ -4,6 +4,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
+import re
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -51,6 +52,32 @@ class FeedbackTests(unittest.TestCase):
             self.assertEqual(len(ref["track"]), ref["frames"])
             self.assertTrue(all(0 <= x <= int(row["width"]) and 0 <= y <= int(row["height"])
                                 and size > 0 for x, y, size in ref["track"]))
+
+    def test_frame_citations(self):
+        notes = assignment("notes.js", "NOTES")
+        self.assertEqual(set(notes), {m["id"] for m in self.data["movements"]})
+        for move in self.data["movements"]:
+            with self.subTest(animation=move["id"]):
+                note = notes[move["id"]]
+                clip = self.data["clips"][move["clips"][0]]
+                lane = next(l for l in clip["lanes"] if l["movement"] == move["id"])
+                self.assertIn(note["frame"], range(clip["frames"]))
+                self.assertGreater(base64.b64decode(lane["weights"])[note["frame"]], 0)
+                self.assertIn(note["camera"], {"side", "front", "reverse", "behind", "wide", "top"})
+                self.assertIn(note["kind"], {"Direct", "Related", "Unpaired"})
+                self.assertTrue(all(note[k] for k in ("title", "cue", "sim", "film", "change")))
+                if note["kind"] == "Unpaired":
+                    self.assertIsNone(note["clip"])
+                    self.assertIsNone(note["sourceFrame"])
+                    film_frames = 0
+                else:
+                    film_frames = self.data["references"][note["clip"]]["frames"]
+                    self.assertIn(note["sourceFrame"], range(film_frames))
+                for field in ("sim", "film", "change"):
+                    count = film_frames if field == "film" else clip["frames"]
+                    for first, last in re.findall(r"\bF(\d+)(?:–(\d+))?", note[field]):
+                        self.assertLessEqual(int(first), int(last or first))
+                        self.assertLess(int(last or first), count, note[field])
 
 
 if __name__ == "__main__":
