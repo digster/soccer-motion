@@ -1,0 +1,57 @@
+"""Offline integrity checks for the animation feedback page and its frame citations."""
+import base64
+import csv
+import gzip
+import json
+from pathlib import Path
+import unittest
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE / "feedback"
+
+
+def assignment(file, name):
+    js = (PAGE / file).read_text()
+    return json.loads(js.split(f"window.{name}=", 1)[1].strip().removesuffix(";"))
+
+
+class FeedbackTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = assignment("recording.js", "RECORDING")
+
+    def test_recorded_examples(self):
+        self.assertEqual(self.data["fps"], 60)
+        self.assertEqual(len(self.data["movements"]), 54)
+        self.assertEqual(len({a["id"] for a in self.data["movements"]}), 54)
+        self.assertEqual(len(self.data["skeleton"]), 22)
+        for move in self.data["movements"]:
+            with self.subTest(animation=move["id"]):
+                clip = self.data["clips"][move["clips"][0]]
+                self.assertEqual(clip["movement"], move["id"])
+                n = clip["frames"]
+                channels = 94 * len(clip["figures"]) + 3
+                packed = gzip.decompress(base64.b64decode(clip["data"]))
+                self.assertEqual(len(packed), n * channels * 2)
+                self.assertTrue(any(l["movement"] == move["id"] for l in clip["lanes"]))
+                for lane in clip["lanes"]:
+                    self.assertEqual(len(base64.b64decode(lane["weights"])), n)
+                    self.assertEqual(len(base64.b64decode(lane["phase"])), n)
+
+    def test_original_footage_and_credits(self):
+        with (HERE / "manifest.csv").open(newline="") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(self.data["references"]), len(rows))
+        for row in rows:
+            ref = self.data["references"][Path(row["path"]).stem[:2]]
+            for key in ("path", "action", "credit", "license", "source_url", "terms_url"):
+                self.assertEqual(ref[key], row[key])
+            self.assertEqual(ref["frames"], int(row["frames"]))
+            self.assertEqual(ref["fps"], 30)
+            self.assertEqual(len(ref["track"]), ref["frames"])
+            self.assertTrue(all(0 <= x <= int(row["width"]) and 0 <= y <= int(row["height"])
+                                and size > 0 for x, y, size in ref["track"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
