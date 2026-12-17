@@ -91,7 +91,7 @@ def load_motion(path, n):
     return vertices, faces, colors, joints, boxes, overlay, metrics
 
 
-def panels(frame, box, pose, mesh):
+def panels(frame, box, pose, mesh, original=None):
     """Follow the actor for readability. Preserve aspect ratio on portrait clips."""
     h, w = frame.shape[:2]
     l, t, r, b = box
@@ -106,6 +106,13 @@ def panels(frame, box, pose, mesh):
                                   cv2.BORDER_CONSTANT, value=(37, 25, 13))
     source = cv2.resize(crop, (SIDE, SIDE), interpolation=cv2.INTER_CUBIC)
     fitted = cv2.convertScaleAbs(source, alpha=.66)
+    if original is not None:
+        # Two unaligned projections share one source crop. The old skeleton
+        # can legitimately exit the image when the initial trajectory drifts.
+        raw = np.rint((original - [x, y]) * SIDE / span).astype(np.int32)
+        for chain, _ in EDGES:
+            cv2.polylines(source, [raw[list(chain)]], False, (38, 24, 10), 5, cv2.LINE_AA)
+            cv2.polylines(source, [raw[list(chain)]], False, (89, 121, 255), 3, cv2.LINE_AA)
     points = np.rint((pose - [x, y]) * SIDE / span).astype(np.int32)
     for chain, color in EDGES:
         path = points[list(chain)]
@@ -117,13 +124,14 @@ def panels(frame, box, pose, mesh):
     return np.hstack([source, fitted, cv2.resize(mesh, (SIDE, SIDE), interpolation=cv2.INTER_AREA)])
 
 
-def footer(row, i, slow, fonts):
+def footer(row, i, slow, fonts, refined=False):
     title, label = fonts
     banner = Image.new("RGB", (3 * SIDE, 100), "#0d1925")
     pen = ImageDraw.Draw(banner)
-    for x, heading, caption in [(24, row["action"], "Source  /  Player crop"),
-                                (536, "FlowHMR", "Box-aligned pose"),
-                                (1048, "SMPL-H", "Angled view  /  Initial take")]:
+    for x, heading, caption in [
+            (24, row["action"], "Initial projection" if refined else "Source  /  Player crop"),
+            (536, "Refined" if refined else "FlowHMR", "Projected pose" if refined else "Box-aligned pose"),
+            (1048, "SMPL-H", "Refined  /  3D" if refined else "Angled view  /  Initial take")]:
         pen.text((x, 13), heading, font=title, fill="#f4fafc")
         pen.text((x, 55), caption, font=label, fill="#b7c8d5")
     pen.text((812, 55), "Left", font=label, fill=LEFT[::-1])
@@ -136,14 +144,20 @@ def footer(row, i, slow, fonts):
 
 
 def review(row, person):
-    n = int(row["frames"])
     path = take(row, person)
+    encode(row, *load_motion(path, int(row["frames"])))
+
+
+def encode(row, vertices, faces, colors, joints, boxes, overlay, metrics,
+           output=OUTPUTS, original=None):
+    """Encode one full-rate pass and one repeated-frame replay, keeping credits."""
+    n = int(row["frames"])
     stem = Path(row["path"]).stem
     LOG.info("Reviewing %s", stem)
-    vertices, faces, colors, joints, boxes, overlay, metrics = load_motion(path, n)
+    refined = original is not None
     boxes = gaussian_filter1d(boxes, 1.6, axis=0, mode="nearest")
-    OUTPUTS.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=OUTPUTS) as folder:
+    output.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output) as folder:
         work = Path(folder)
         with (work / "metrics.csv").open("w", newline="") as file:
             writer = csv.writer(file)
@@ -170,21 +184,21 @@ def review(row, person):
                 if not ok:
                     raise ValueError("Source ended early")
                 mesh = render(vertices[i], faces, joints[i, 0], colors, scale=scale, azimuth=27)
-                strip = panels(frame, boxes[i], overlay[i], mesh)
+                strip = panels(frame, boxes[i], overlay[i], mesh, original[i] if refined else None)
                 strip.tofile(work / str(i))
-                encoder.stdin.write(np.vstack([strip, footer(row, i, False, fonts)]).tobytes())
+                encoder.stdin.write(np.vstack([strip, footer(row, i, False, fonts, refined)]).tobytes())
             if cap.read()[0]:
                 raise ValueError("Unexpected extra frames")
             cap.release()
             for i in range(n):
-                raw = (work / str(i)).read_bytes() + footer(row, i, True, fonts).tobytes()
+                raw = (work / str(i)).read_bytes() + footer(row, i, True, fonts, refined).tobytes()
                 for _ in range(4):
                     encoder.stdin.write(raw)
             encoder.stdin.close()
             if encoder.wait():
                 raise RuntimeError("Review encode failed")
-        (work / "review.mp4").replace(OUTPUTS / f"{stem}.mp4")
-        (work / "metrics.csv").replace(OUTPUTS / f"{stem}.csv")
+        (work / "review.mp4").replace(output / f"{stem}.mp4")
+        (work / "metrics.csv").replace(output / f"{stem}.csv")
     LOG.info("%d frames plus replay | median projection drift %.3f box heights",
              n, np.median(metrics["center_error_box_heights"]))
 
