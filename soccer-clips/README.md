@@ -15,6 +15,15 @@ The other 19 clips have [104 source action intervals](events.csv) across 1,923 f
 
 Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and a constant 30 fps. Each excerpt keeps a fixed image window throughout the shot, so the player's movement across the field remains visible. Some cameras pan. The contact sheet uses tighter framing for readability. Source-rate conversion drops or repeats frames as needed, with no generated in-between poses or intentional speed changes.
 
+## 3D compilation
+
+Open `outputs/soccer-motion.mp4` on the capture machine. The silent 1080p reel runs for 1 minute 42 seconds at 30 fps. Select an MP4 chapter to jump to an action. The left panel follows the player in the source film. The right panel shows the estimated body on a fixed grid. Use the film for the ball and other players.
+
+- Chapters 01–20 include the front stepover, 13 accepted initial takes and all six revised takes.
+- Chapters 21–33 show first-pass reconstructions from the [new footage](feedback/footage.csv). Treat these as previews. In 26 the tackler is partly hidden for three frames. Chapters 28 and 33 end early to avoid following the wrong player. The final slide comes from a slow-motion replay.
+
+The [reel builder](compilation.py) embeds source credits and chapter names. The video stays local with the other renders. See [rebuilding the compilation](ARCHITECTURE.md#rebuilding-the-compilation) for the commands.
+
 ## Animation feedback
 
 Open [feedback/index.html](feedback/index.html) from the checkout in a current desktop browser. It plays a saved Soccer Sim example for each of 54 animations. The viewer uses the existing MP4s and runs without a server, models, or a simulator installation. **Original review** opens the corresponding example if the original checkout is at `~/lab/soccer-sim` and this project is at `~/lab/experiments/soccer-motion`.

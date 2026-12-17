@@ -4,7 +4,7 @@
 
 The [collection](README.md) and [analysis queue](analysis-queue.csv) live in `soccer-clips/`. The root [ignore rules](../.gitignore) opt in only this directory, repository configuration, the Makefile, the license and the GitHub overview. The same checkout can coexist with other local projects. Keep new source and tests under `soccer-clips/`. Check `git status --short` when adding top-level files.
 
-- Git holds the 20 MP4 inputs, contact sheet, two annotated reference videos, CSV results, documentation and scripts. These are ordinary Git files. The manifest's SHA-256 hashes cover the exact input bytes.
+- Git holds the original 20 MP4 inputs, 23 additional feedback excerpts, contact sheet, two annotated reference videos, CSV results, documentation and scripts. These are ordinary Git files. The two manifests include SHA-256 hashes of the exact input bytes.
 - `tools/RGBMoCap/` is an independent installation. Its checkout, Python runtimes, registered models and receipts stay local. Provider downloads go in `soccer-clips/flowhmr/model-import/`.
 - Generated projects, array caches, logs, FBX/BVH rigs and 3D previews stay local. Store new batch workspaces under `soccer-clips/runs/` and renders under `soccer-clips/outputs/`. Back these up separately if needed.
 
@@ -73,6 +73,22 @@ Each NPZ stores the 52 world transforms per frame, camera rotations, height, int
 For 20 the contact pass also corrects three reversed observations of the two lower legs using the visible stride. It regularizes ankle acceleration and uses short support windows. The solver does not edit the observation cache. The joint error column still compares against the original detector outputs.
 
 After inspecting the replay and recording a decision in [refinements.csv](refinements.csv), run `motion_python soccer-clips/export_refined.py`. The exporter checks the initial track, source digest and 52 joint positions. It gives the installed FBX writer world transforms and the BVH writer parent-relative rotations from the same array. Both files go beside the new replay. Run `make test-refined` for the initial suite, the camera and contact checks, and a second Blender pass comparing the revised exports against the fitted arrays. This local suite needs the installed ViTPose weights for observation generation and the existing RGB MoCap rig assets for export.
+
+## Rebuilding the compilation
+
+[compilation.py](compilation.py) selects the reference project for 05 and the reviewed people in [reviews.csv](reviews.csv) for the other original studies. For the six accepted corrections it applies the saved joint transforms in `outputs/refined/*.npz` to the original posed surface with [contacts.py](contacts.py). The source crop follows the same framing track as the feedback page. One scale and ground origin per take preserve changes in height.
+
+The extra chapters use [feedback/footage.csv](feedback/footage.csv) and the person IDs in `PREVIEW`. On a new installation, use the `motion_python` function from the batch section above. Run discovery first and compare each selected track with the target description before fitting. Existing receipts are reused. On this machine only the last command is needed to rebuild the movie.
+
+```sh
+motion_python soccer-clips/compilation.py --prepare discovery
+motion_python soccer-clips/compilation.py --prepare fit
+motion_python soccer-clips/compilation.py --workers 4
+```
+
+These previews have no export approvals. The tackle in 26 interpolates three missing observations at F43–45. The editor cuts 28 after F65 and 33 after F52. The slide uses a separate `33_slide_leg.preview.json` receipt because its selected player is tracked through only 78 of 120 frames. The full clips remain available for feedback.
+
+The renderer uses the Mac Arial fonts, FFmpeg with libx264, and the local RGB MoCap runtime. Each worker renders one chapter at a time into a temporary directory. The join uses frame counts at 30 Hz and writes creator, source and licence information into the MP4 comment. The builder checks the stream, chapter boundaries and credits before replacing `outputs/soccer-motion.mp4`. The portable tests cover shot selection, cuts and chapter timing.
 
 ## Simulator feedback recording
 
