@@ -50,7 +50,7 @@
   const ids = families.flatMap(group => Object.keys(notes).filter(id => library[id].family === group.id));
   const kinds = {
     Direct: ["Direct match", "The film shows the same action. Foot, opponent and camera angle can differ."],
-    Related: ["Related motion", "Only a part of the action matches, such as the reach, landing or support change."],
+    Related: ["Partial match", "Only the named phase or position is visible. Check the film note before judging the rest of the action."],
     Unpaired: ["No match", "The simulation can be checked on its own. The panel describes the footage still needed."],
   };
   const mobile = matchMedia("(max-width: 960px)");
@@ -96,7 +96,8 @@
     results = ids.filter(id => {
       const n = notes[id], source = data.references[n.clip];
       const text = [id, library[id].name, n.title, source?.action, n.clip && "clip " + n.clip].join(" ");
-      return (filter === "All" || n.kind === filter) && text.toLowerCase().includes(query);
+      const matches = filter === "All" || n.kind === filter || (filter === "New" && Number(n.clip) >= 21);
+      return matches && text.toLowerCase().includes(query);
     });
     $("total").textContent = results.length;
     for (const button of $("filters").children) button.setAttribute("aria-pressed", button.value === filter);
@@ -136,12 +137,15 @@
     filter = "All";
     renderList();
   }
-  for (const kind of ["All", ...Object.keys(kinds)]) {
-    const button = make("button", kind === "Unpaired" ? "Gaps" : kind);
+  const available = Object.keys(kinds).filter(kind => ids.some(id => notes[id].kind === kind));
+  for (const kind of ["All", ...available, "New"]) {
+    const label = { Unpaired: "Gaps", Related: "Partial" }[kind] || kind;
+    const button = make("button", label);
+    if (kind === "New") button.title = "Reviews using the new footage, starting with clip 21";
     button.value = kind;
     button.onclick = () => { filter = kind; renderList(); };
     $("filters").append(button);
-    if (kind === "All") continue;
+    if (kind === "All" || kind === "New") continue;
     const term = make("dt", kinds[kind][0] + " · " + ids.filter(id => notes[id].kind === kind).length);
     term.className = kind.toLowerCase();
     $("legend").append(term, make("dd", kinds[kind][1]));
@@ -406,8 +410,12 @@
     const source = make("p");
     source.append(link("Open clip " + note.clip + " ↗", "../" + ref.path),
       link(ref.source_title + " ↗", ref.source_url), link(ref.license + " ↗", ref.terms_url));
-    $("credits").replaceChildren(make("p", ref.action + " · Follow " + ref.target + "."),
-      make("p", ref.credit), source);
+    const credit = [make("p", ref.action + " · Follow " + ref.target + "."), make("p", ref.credit)];
+    if (ref.source_start_s) {
+      credit.push(make("p", "Excerpt from approximately " + ref.source_start_s +
+        " s. Trimmed, muted and encoded at 30 fps. Select Full frame to see the uncropped shot."));
+    }
+    $("credits").replaceChildren(...credit, source);
   }
 
   function showError(error) {
@@ -434,7 +442,7 @@
     document.title = selected.name + " · Animation feedback";
     $("family").textContent = families.find(g => g.id === selected.family).name + "  /  Example " + move.example;
     $("name").textContent = move.name;
-    $("kind").textContent = kinds[note.kind][0];
+    $("kind").textContent = note.focus ? "Partial · " + note.focus : kinds[note.kind][0];
     $("kind").className = note.kind.toLowerCase();
     $("headline").textContent = note.title;
     $("observed").textContent = "Simulation · " + decoded.clip.figures[0].label;

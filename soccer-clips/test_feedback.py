@@ -110,6 +110,7 @@ class FeedbackTests(unittest.TestCase):
                 self.assertGreater(base64.b64decode(lane["weights"])[note["frame"]], 0)
                 self.assertIn(note["camera"], {"side", "front", "reverse", "behind", "wide", "top"})
                 self.assertIn(note["kind"], {"Direct", "Related", "Unpaired"})
+                self.assertEqual(bool(note.get("focus")), note["kind"] == "Related")
                 self.assertTrue(all(note[k] for k in ("title", "cue", "sim", "film", "change")))
                 if note["kind"] == "Unpaired":
                     self.assertIsNone(note["clip"])
@@ -123,6 +124,20 @@ class FeedbackTests(unittest.TestCase):
                     for first, last in re.findall(r"\bF(\d+)(?:–(\d+))?", note[field]):
                         self.assertLessEqual(int(first), int(last or first))
                         self.assertLess(int(last or first), count, note[field])
+
+    def test_actions_match_reviewed_excerpts(self):
+        # Pin the manually reviewed pairs. A shared pose alone (arms up for
+        # a throw-in, for example) cannot establish a different action.
+        notes = assignment("notes.js", "NOTES")
+        for action, excerpt in {
+            "sole-stop": "sole", "overhead-catch": "catch", "guard": "wall",
+            "down-after-slide": "slide", "arm-up": "signal", "celebrate": "celebration",
+            "fouled": "fall", "dive-high": "dive", "dive-mid": "dive",
+        }.items():
+            with self.subTest(action=action):
+                ref = self.data["references"][notes[action]["clip"]]
+                self.assertIn(excerpt, ref["action"].lower())
+        self.assertEqual([key for key, note in notes.items() if not note["clip"]], [])
 
 
 if __name__ == "__main__":

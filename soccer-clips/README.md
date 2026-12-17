@@ -21,12 +21,15 @@ Open [feedback/index.html](feedback/index.html) from the checkout in a current d
 
 | Try | What to check |
 | --- | --- |
+| [Sole on the ball](feedback/index.html#sole-stop) · clip 34 | Compare the boot on top of the ball at F42 and film F22. Step back to F36 to see how early the game labels the pose. |
 | [Shot](feedback/index.html#shot) · clip 10 | Click F115, then step to F116. Check the change in toe height before the ball leaves. The real player kicks with the other leg. |
 | [Cut](feedback/index.html#cut) · clip 01 | Step through F45–48. Compare the rapid side changes with one continuous plant in the footage. |
 | [Planted foot](feedback/index.html#plant-foot) · clip 07 | Open **Animation layers, measurements and source**, pin F46 and select F51. The right ankle shifts 37 cm horizontally as the layer fades. |
 | [Keeper down](feedback/index.html#keeper-down) · clip 19 | Compare the hand and knee support during recovery. The far wrist is partly hidden. |
 
-The filters separate 17 direct matches, 24 related movements and 13 gaps. A related clip illustrates one aspect of a movement. Gaps describe the shot needed for a fair comparison. The 41 pairings reuse 19 different clips. The rear stepover (06) has no selected comparison.
+All 54 examples have film. **Direct** shows 36 examples of the action. **Partial** shows 18 comparisons where the badge identifies the specific part to judge. For instance, the chest catch starts with the ball already in the gloves. **New** selects the 30 updated comparisons, including the 13 previously missing references. The reviews use 38 distinct clips.
+
+[Additional footage](feedback/footage.csv) lists 23 silent excerpts, including a slow-motion slide replay (33). Clips 21–38 are credited to their DVIDS sources. Clips 39–43 are excerpts of [Real Madrid’s goalkeeper training](https://commons.wikimedia.org/wiki/File:Train_like_a_Real_Madrid_goalkeeper!_-_Courtois,_Lunin_%26_Altube.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These clips are trimmed, muted and transcoded for inspection at 30 fps. **Footage and credit** links the original and the applicable terms for each selection.
 
 Click a frame number to jump to the start of an observation. **Space** plays or pauses, **← / →** step one 60 fps tick, **Shift** steps ten, and **C** returns to the cue. Each 30 fps film frame spans two ticks. The aligned cue preserves both recordings’ original timing. A held frame marks the end or beginning of a shorter recording. Drag the simulated player to orbit. Use **Full frame** to see the original camera motion. **Copy feedback** includes the example, current frames, evidence and proposed change.
 

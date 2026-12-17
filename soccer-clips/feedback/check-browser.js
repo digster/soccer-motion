@@ -15,7 +15,7 @@ async page => {
   const search = page.getByRole("searchbox");
   await search.fill("clip 19");
   await search.press("Enter");
-  await page.waitForURL("**/index.html#dive-low", {timeout: 3000});
+  await page.waitForURL(url => url.hash === "#dive-low", {timeout: 3000});
   check(!await page.locator("aside").isVisible(), "Enter must close the mobile library");
   await page.getByRole("heading", {name: "Low dive", exact: true}).waitFor();
   check((await read("family")).includes("Example 3"), "Wrong keeper example");
@@ -34,8 +34,16 @@ async page => {
   await page.setViewportSize({width: 1360, height: 900});
   await search.fill("not a movement");
   await button("Clear filters").click();
-  await button("Gaps").click();
-  check(await read("total") === "13", "Missing reference filter");
+  await button("Partial").click();
+  check(await read("total") === "18", "Partial matches");
+  await button("New").click();
+  check(await read("total") === "30", "New reference filter");
+  await page.getByRole("link", {name: "Sole on the ball, Direct match"}).click();
+  await page.getByRole("heading", {name: "Sole on the ball", exact: true}).waitFor({timeout: 4000});
+  await page.waitForFunction(() => document.querySelector("video").readyState >= 2);
+  check(await read("action") === "34 · Sole stop in close-up", "Wrong sole reference");
+  check(await read("simFrame") === "F42" && await read("filmFrame") === "F22", "Sole contact alignment");
+  check(await page.locator("video").evaluate(v => v.currentSrc.endsWith("34_sole.mp4")), "Wrong film");
   await button("All").click();
   // Check physical units independently of frame labels. These two figures
   // come from forward kinematics on the original 60 Hz Shot example.
@@ -82,6 +90,6 @@ async page => {
     check(await page.locator("#error").isHidden(), name + " error");
     check(await page.evaluate(() => document.body.scrollWidth <= innerWidth), name + " overflow");
   }
-  check(videos === 41, "Missing video pair");
+  check(videos === links.length, "Missing video pair");
   return { animations: links.length, videos, jumps };
 }
