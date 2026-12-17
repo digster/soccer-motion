@@ -2,7 +2,7 @@
 
 Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one player, a steady view and a clear change of direction. For a goalkeeper example, try [17 · Low block](clips/17_keeper_low_block.mp4).
 
-[Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Tools and models](TOOLS.md) · [Mac setup and architecture](ARCHITECTURE.md)
+[Animation feedback](feedback/index.html) · [Browse all 20 actions](contact-sheet.jpg) · [Open the clip manifest](manifest.csv) · [Tools and models](TOOLS.md) · [Mac setup and architecture](ARCHITECTURE.md)
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
@@ -14,6 +14,23 @@ The other 19 clips have [104 source action intervals](events.csv) across 1,923 f
 | [review](review/) | 19–20 | 5.87 s | Check the selected player and inspect the result |
 
 Each MP4 contains one uninterrupted shot, silent H.264 video, square pixels and a constant 30 fps. Each excerpt keeps a fixed image window throughout the shot, so the player's movement across the field remains visible. Some cameras pan. The contact sheet uses tighter framing for readability. Source-rate conversion drops or repeats frames as needed, with no generated in-between poses or intentional speed changes.
+
+## Animation feedback
+
+Open [feedback/index.html](feedback/index.html) from the checkout in a current desktop browser. It plays a saved Soccer Sim example for each of 54 animations. The viewer uses the existing MP4s and runs without a server, models, or a simulator installation. **Original review** opens the corresponding example if the original checkout is at `~/lab/soccer-sim` and this project is at `~/lab/experiments/soccer-motion`.
+
+| Try | What to check |
+| --- | --- |
+| [Shot](feedback/index.html#shot) · clip 10 | Click F115, then step to F116. Check the change in toe height before the ball leaves. The real player kicks with the other leg. |
+| [Cut](feedback/index.html#cut) · clip 01 | Step through F45–48. Compare the rapid side changes with one continuous plant in the footage. |
+| [Planted foot](feedback/index.html#plant-foot) · clip 07 | Open **Animation layers, measurements and source**, pin F46 and select F51. The right ankle shifts 37 cm horizontally as the layer fades. |
+| [Keeper down](feedback/index.html#keeper-down) · clip 19 | Compare the hand and knee support during recovery. The far wrist is partly hidden. |
+
+The filters separate 17 direct matches, 24 related movements and 13 gaps. A related clip illustrates one aspect of a movement. Gaps describe the shot needed for a fair comparison. The 41 pairings reuse 19 different clips. The rear stepover (06) has no selected comparison.
+
+Click a frame number to jump to the start of an observation. **Space** plays or pauses, **← / →** step one 60 fps tick, **Shift** steps ten, and **C** returns to the cue. Each 30 fps film frame spans two ticks. The aligned cue preserves both recordings’ original timing. A held frame marks the end or beginning of a shorter recording. Drag the simulated player to orbit. Use **Full frame** to see the original camera motion. **Copy feedback** includes the example, current frames, evidence and proposed change.
+
+Heights and distances are computed from simulated joint centers. A boot surface can reach the pitch at a different time. The real footage supports visual checks of weight transfer, timing and contact. Camera motion, occlusion and repeated frames limit precision.
 
 ## Front stepover on this Mac
 

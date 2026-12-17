@@ -30,14 +30,34 @@ class FeedbackTests(unittest.TestCase):
             with self.subTest(animation=move["id"]):
                 clip = self.data["clips"][move["clips"][0]]
                 self.assertEqual(clip["movement"], move["id"])
+                self.assertGreaterEqual(move["example"], 1)
+                self.assertTrue(move["code"])
                 n = clip["frames"]
+                for mark in clip["marks"]:
+                    self.assertIn(mark["frame"], range(n))
+                    self.assertTrue(mark["text"])
                 channels = 94 * len(clip["figures"]) + 3
                 packed = gzip.decompress(base64.b64decode(clip["data"]))
                 self.assertEqual(len(packed), n * channels * 2)
                 self.assertTrue(any(l["movement"] == move["id"] for l in clip["lanes"]))
                 for lane in clip["lanes"]:
                     self.assertEqual(len(base64.b64decode(lane["weights"])), n)
-                    self.assertEqual(len(base64.b64decode(lane["phase"])), n)
+                    phases = base64.b64decode(lane["phase"])
+                    self.assertEqual(len(phases), n)
+                    self.assertLessEqual(max(phases), len(lane["phases"]))
+
+    def test_offline_viewer(self):
+        # Page startup uses classic scripts in dependency order so the local
+        # file can run without fetching modules or JSON from another origin.
+        page = (PAGE / "index.html").read_text()
+        scripts = re.findall(r'<script defer src="([^"]+)"', page)
+        self.assertEqual(scripts, ["recording.js", "notes.js", "player.js", "app.js"])
+        for asset in [*scripts, "styles.css"]:
+            self.assertTrue((PAGE / asset).is_file(), asset)
+        joints = {joint["name"] for joint in self.data["skeleton"]}
+        measured = {"pelvis", "head"} | {f"{part}.{side}" for side in ("l", "r")
+                                         for part in ("hand", "shin", "foot", "toes")}
+        self.assertTrue(measured <= joints)
 
     def test_original_footage_and_credits(self):
         with (HERE / "manifest.csv").open(newline="") as file:

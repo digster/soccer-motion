@@ -4,6 +4,8 @@ Twenty short, credited soccer clips with FlowHMR motion studies on Apple Silicon
 
 [Browse the contact sheet](../soccer-clips/contact-sheet.jpg) · [Open the collection](../soccer-clips/README.md) · [Read the analysis plan](../soccer-clips/WORKFLOW.md)
 
+Open [Animation feedback](../soccer-clips/feedback/index.html) in a browser from a local checkout to review 54 Soccer Sim movements. The [viewer guide](../soccer-clips/README.md#animation-feedback) explains the film pairings and how to check contact across frames.
+
 The [event table](../soccer-clips/events.csv) and [initial reviews](../soccer-clips/reviews.csv) cover the 19 clips beyond the reference. [Six revised takes](../soccer-clips/refinements.csv) address camera drift and ground contact. [Batch commands](../soccer-clips/ARCHITECTURE.md#reviewing-the-other-19-clips) document how to produce local reviews and approved exports. Generated rigs, per-frame arrays and comparison videos stay on the machine.
 
 ## Explore the stepover
