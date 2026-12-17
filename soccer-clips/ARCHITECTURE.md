@@ -59,3 +59,9 @@ Run [make test](../Makefile) from the root of a Git checkout. It uses uv and the
 `make test-local` also checks the two native projects, rigs, previews including the experimental SMPL-H video, and the SAM mesh cache. It uses RGB MoCap's private Python for NumPy. For FBX joint verification, use the separate [Blender check](gvhmr/README.md#verification-and-comparison). A matching export verifies the transfer of motion between tools, not anatomical accuracy.
 
 `make test-batch` additionally requires all local queue results. It checks camera matrices and sampling, timestamp continuity, credits, per-frame metrics and export decisions. [check_batch_rigs.py](check_batch_rigs.py) loads both formats in headless Blender and checks all 52 bone names, timing and the first 22 body joints over every frame after a single origin translation.
+
+## Revisiting the partial takes
+
+Run `motion_python soccer-clips/observe.py` in the Mac environment described above to estimate independent ViTPose landmarks using the selected player boxes. The observations stay in `runs/refinement/`. [placement.py](placement.py) checks their source hash and track before using them. For the two fast pans, a coarse VGGT prediction seeds bidirectional optical flow outside the actor. A robust rotation fit uses three quarters of the tracked features and reports residuals on the rest. The other four shots keep their original inter-frame camera motion.
+
+A sparse least-squares fit estimates the camera height, two horizon angles shared across each shot and a smooth horizontal correction to player travel. It penalizes rapid changes to the original trajectory and downweights uncertain or outlying landmarks. It leaves body rotations and height unchanged. Run `motion_python soccer-clips/flowhmr/test_placement.py -v` for the background test and a second fit that withholds both ankles. This evaluates image alignment without assuming a calibrated pitch.
