@@ -1,8 +1,10 @@
 # Soccer motion analysis
 
-Twenty short, credited soccer clips and a front stepover study comparing FlowHMR, GVHMR, SAM 3D Body and MediaPipe on Apple Silicon. Each input has a fixed crop, 30 fps timing and a target player.
+Twenty short, credited soccer clips with FlowHMR motion studies on Apple Silicon. Each input has a fixed crop, 30 fps timing and a target player. The front stepover also compares GVHMR, SAM 3D Body and MediaPipe.
 
 [Browse the contact sheet](../soccer-clips/contact-sheet.jpg) · [Open the collection](../soccer-clips/README.md) · [Read the analysis plan](../soccer-clips/WORKFLOW.md)
+
+The [event table](../soccer-clips/events.csv) and [review decisions](../soccer-clips/reviews.csv) cover the 19 clips beyond the reference. [Batch commands](../soccer-clips/ARCHITECTURE.md#reviewing-the-other-19-clips) document how to produce local reviews and approved exports. Generated rigs, per-frame arrays and comparison videos stay on the machine.
 
 ## Explore the stepover
 

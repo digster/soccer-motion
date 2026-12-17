@@ -6,7 +6,7 @@ Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one playe
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
-For the remaining 19 clips on this Mac, follow the [analysis workflow](WORKFLOW.md) and [clip-by-clip queue](analysis-queue.csv). Start with 06, 12 and 14. The input folders group clips by tracking difficulty. The queue also accounts for camera motion.
+The remaining 19 clips have [104 source action intervals](events.csv) across 1,923 frames. Thirteen takes passed review for body animation. For 06, 07, 17, 18, 19 and 20, use the [selected ranges and notes](reviews.csv). The [analysis workflow](WORKFLOW.md) explains the decisions. The [queue](analysis-queue.csv) records the original camera and tracking plan. Use the [batch commands](ARCHITECTURE.md#reviewing-the-other-19-clips) to reproduce the local workspaces and synced video reviews.
 
 | Folder | Clips | Time | Use |
 | --- | ---: | ---: | --- |
@@ -48,7 +48,7 @@ The [FlowHMR web demo](https://github.com/flowhmr/flowhmr/blob/main/docs/web_dem
 
 The set covers cone work, feints, stepovers, passing, striking, aerial control, a header, a throw-in, off-ball running and goalkeeping. Some athletes appear in multiple clips. Clips 11–14 come from a football-tennis drill. The ball can leave the picture after contact.
 
-I inspected source footage and the trimmed videos. An independent Apple Vision body-pose check found at least one pose in all 1,821 main frames and 175 of 176 review frames. The missing detection was zero-based frame 61 of clip 19. This check can include other people and does not verify continuous identity, joint accuracy or 3D reconstruction. Only clip 05 has been tried in the Mac FlowHMR workflow.
+An independent Apple Vision body-pose check found at least one pose in all 1,821 main frames and 175 of 176 review frames. The missing detection was zero-based frame 61 of clip 19. RGB MoCap tracked the blue keeper through that frame and the red runner through the overlap in 20. The tracked boxes were checked against the source independently of the original pose counts.
 
 Each CSV row gives a relative path, player cue, action, camera type, technical details, pose count, credit, license, source window, crop and SHA-256 digest. Preview frame numbers start at zero. Times are seconds, and the nominal source end is exclusive. Source times for the football-tennis clips refer to the Commons file. The output dimensions and top-left offsets define the crop in source pixels.
 

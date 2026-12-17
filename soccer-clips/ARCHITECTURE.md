@@ -28,8 +28,34 @@ Use RGB MoCap's Model Manager to prepare the FlowHMR checkpoint and configuratio
 3. [GVHMR](gvhmr/README.md) fits SMPL-X in its own workspace. [compare.py](gvhmr/compare.py) reads each model's selected take, reconstructs the surfaces and records per-frame clearance relative to each take's minimum. The separate SMPL-H adapter is experimental.
 4. [estimate.py](sam3d/estimate.py) runs SAM independently on each image and saves MHR data under `sam3d/.work/`. [landmarks.py](sam3d/landmarks.py) checks reprojection and writes the CSV. [compare_sam.py](sam3d/compare_sam.py) uses the FlowHMR surface only for the comparison display. Its hip-centered view removes travel.
 
+## Reviewing the other 19 clips
+
+[batch.py](batch.py) joins the manifest and queue by source path. It verifies the input hash before starting each stage. The local `runs/<stem>/flowhmr/` folder contains a people scene. The discovery receipt next to it points to the person's preview directory, which contains the actual take under `takes/`. Each fit uses a reviewed person ID and preserves the initial result. Split or shortened takes need separate review. RGB MoCap takes an installation lock, so run CLI jobs sequentially with the desktop app closed.
+
+Use the installed runtime from the repository root. The example starts with one clip. Examine the discovered boxes on the footage and select an ID from this run. Person IDs are local to a discovery result.
+
+```sh
+app=tools/RGBMoCap
+motion_python() {
+    "$app/.setup/bootstrap-git/uv" run --offline --no-config --python "$app/runtime/bin/python3.10" \
+        --cache-dir "$app/.setup/uv-cache" python -B "$@"
+}
+motion_python soccer-clips/batch.py discovery 12
+# After confirming the near player, use that ID here.
+motion_python soccer-clips/batch.py fit 12:1
+motion_python soccer-clips/render_review.py 12:1
+# Export only after reviewing the new take and recording approval.
+motion_python soccer-clips/batch.py export 12:1
+```
+
+Each command accepts several IDs. Successful CLI stages keep their receipts and files on rerun. Rendering replaces only the matching derived MP4 and CSV after successful encoding. The export step checks [reviews.csv](reviews.csv) and the selected initial take. At the pinned Mac revision a people-scene camera receipt may precede the two final preview files. When those are the only additions, the batch helper calls RGB MoCap's CPU scene builder and rechecks the export context. It leaves the saved motion untouched.
+
+[render_review.py](render_review.py) reads the body joints, SMPL-H surface, player boxes, camera rotations and shared world placement. It projects each pose with the stored camera and records the image-center error before applying a uniform scale and translation for the middle panel. Only that panel uses box alignment. The right panel uses the [existing surface renderer](gvhmr/preview.py) with an angled, horizontally following camera and a stationary ground grid. Both the metrics and the mesh use a single sequence minimum as the vertical reference. Foot heights use the vertices weighted most strongly to each ankle and toe. The knee angle is flexion from a straight leg. Toe steps are horizontal differences between consecutive modeled positions. These are uncalibrated estimates.
+
 ## Verification
 
 Run [make test](../Makefile) from the root of a Git checkout. It uses uv and the Python standard library plus Git, FFmpeg and ffprobe. The launcher tests use temporary files and a simulated CLI. The tests read the recorded Apple Vision counts and CSV results without repeating inference.
 
 `make test-local` also checks the two native projects, rigs, previews including the experimental SMPL-H video, and the SAM mesh cache. It uses RGB MoCap's private Python for NumPy. For FBX joint verification, use the separate [Blender check](gvhmr/README.md#verification-and-comparison). A matching export verifies the transfer of motion between tools, not anatomical accuracy.
+
+`make test-batch` additionally requires all local queue results. It checks camera matrices and sampling, timestamp continuity, credits, per-frame metrics and export decisions. [check_batch_rigs.py](check_batch_rigs.py) loads both formats in headless Blender and checks all 52 bone names, timing and the first 22 body joints over every frame after a single origin translation.

@@ -1,0 +1,105 @@
+clip,first_frame,last_frame,first_s,last_s,phase,limb,visibility,notes
+06,0,3,0.000000,0.100000,Approach,Both legs,visible,Number 15 advances with the ball just to the left.
+06,4,10,0.133333,0.333333,Stepover,Left foot,visible,Left shoe circles across the ball toward screen left while the right leg supports.
+06,11,13,0.366667,0.433333,Plant,Left foot,visible,Wide left plant by the cone. The right shoe approaches the ball.
+06,14,16,0.466667,0.533333,Exit touch,Right foot,partial,Right shoe overlaps the ball and it rolls right. Exact impact frame unknown.
+06,17,76,0.566667,2.533333,Acceleration,Both legs,visible,Pushes off the left and runs away to the right. The player shrinks rapidly.
+12,0,43,0.000000,1.433333,Approach,Both legs,visible,Short adjustment steps under the incoming ball. Left foot takes the weight.
+12,44,48,1.466667,1.600000,First control,Right leg,unknown,Ball passes behind the raised thigh and torso. Cannot confirm shoe versus thigh.
+12,49,64,1.633333,2.133333,Transfer,Right foot,visible,Ball reappears to the left. Right foot settles and left knee rises.
+12,65,68,2.166667,2.266667,Return,Left leg,unknown,Ball descends toward the raised knee and disappears briefly. Contact surface unknown.
+12,69,125,2.300000,4.166667,Recovery,Both legs,visible,Ball rises above the player. Left knee follows through before the player steps forward.
+14,0,54,0.000000,1.800000,Approach,Both legs,visible,Moves screen right under the ball and widens the final stride.
+14,55,59,1.833333,1.966667,Takeoff,Right foot,visible,Trailing left shoe rises before the right toes leave the grass.
+14,60,66,2.000000,2.200000,Possible header,Head,unknown,Both feet appear clear. Ball overlaps the head at 60 and is hidden until 67. Impact unknown.
+14,67,69,2.233333,2.300000,Landing,Left foot,partial,Left shoe appears to reach the grass first as legs separate.
+14,70,94,2.333333,3.133333,Recovery,Both legs,visible,Right foot opens into a wider stance and the player turns toward the ball.
+04,0,21,0.000000,0.700000,Approach,Both legs,visible,Closes on the blue cone without a ball.
+04,22,30,0.733333,1.000000,Feint,Left leg,visible,Long left step toward screen right and knee bend.
+04,31,37,1.033333,1.233333,Push-off,Left foot,visible,Trunk tips toward screen left as the right leg crosses toward the exit.
+04,38,56,1.266667,1.866667,Exit,Both legs,visible,Accelerates past the cone to screen left.
+01,0,84,0.000000,2.800000,Dribble,Both legs,visible,Moves the ball forward toward the cone. Individual early contacts not scored.
+01,85,91,2.833333,3.033333,Feint,Left foot,visible,Steps wide to screen right beside the rolling ball.
+01,92,96,3.066667,3.200000,Plant,Left leg,visible,Left leg loads and trunk inclines toward screen left.
+01,97,100,3.233333,3.333333,Cut,Right foot,partial,Ball moves left as the right shoe passes beside the cone. Cone masks part of the approach.
+01,101,106,3.366667,3.533333,Exit,Both legs,visible,Footage ends before the exit stride finishes.
+11,0,62,0.000000,2.066667,Approach,Both legs,visible,Small lateral steps with eyes up and torso leaning back.
+11,63,69,2.100000,2.300000,Upper-body control,Upper torso,partial,Ball drops to shoulder height and changes course near the chest. Exact contact unknown.
+11,70,74,2.333333,2.466667,Load,Left leg,partial,Weight transfers as the other knee comes up under the ball.
+11,75,77,2.500000,2.566667,Return,Right leg,partial,Ball meets the raised leg near the shoe then rises. Surface partly obscured.
+11,78,110,2.600000,3.666667,Recovery,Both legs,visible,Knee drops and the player follows the rising ball toward the net.
+13,0,67,0.000000,2.233333,Approach,Both legs,visible,Tracks a bounce on the grass and steps under the descent.
+13,68,71,2.266667,2.366667,Preparation,Right leg,visible,Raises one knee and opens the instep.
+13,72,73,2.400000,2.433333,Cushion,Right foot,visible,Ball overlaps the upturned shoe and rebounds upward.
+13,74,100,2.466667,3.333333,Reposition,Both legs,visible,Moves forward under the next drop and leans back.
+13,101,103,3.366667,3.433333,Volley,Right foot,visible,High shoe meets the descending ball. The ball travels up and away.
+13,104,117,3.466667,3.900000,Follow-through,Right leg,visible,Leg stays raised briefly before the player rotates away.
+16,0,23,0.000000,0.766667,Run out,Both legs,visible,Black number 8 runs away from the camera. Ball is already separate.
+16,24,38,0.800000,1.266667,Pivot,Both legs,partial,Torso turns through profile toward camera. Backlighting limits ankle detail.
+16,39,52,1.300000,1.733333,Accelerate,Both legs,visible,Changes direction and moves toward the camera.
+16,53,89,1.766667,2.966667,Run in,Both arms,visible,Arms extend to either side then begin to drop as the player approaches.
+10,0,23,0.000000,0.766667,Approach,Both legs,visible,Approaches the stationary ball in pink boots.
+10,24,28,0.800000,0.933333,Plant,Right foot,visible,Wrapped right knee bends as the left foot swings back.
+10,29,30,0.966667,1.000000,Strike,Left foot,visible,Left shoe reaches the ball. Ball blurs toward screen left by frame 30.
+10,31,44,1.033333,1.466667,Follow-through,Left leg,visible,Kicking foot crosses high in front of the support leg.
+10,45,60,1.500000,2.000000,Hop and settle,Both feet,partial,Brief light step and weight transfer. Exact foot clearance uncertain.
+10,61,81,2.033333,2.700000,Recovery,Both legs,visible,Straightens and walks across the frame.
+07,0,49,0.000000,1.633333,Approach,Both legs,visible,Black 8 waits for the rolling ball and opens the stance.
+07,50,52,1.666667,1.733333,Reception,Right foot,partial,Right shoe checks the incoming ball between the feet.
+07,53,85,1.766667,2.833333,Carry,Both legs,visible,Follows the ball toward screen right as the camera pans.
+07,86,89,2.866667,2.966667,Plant,Left foot,visible,Long final stride brings the support boot beside the ball.
+07,90,92,3.000000,3.066667,Pass,Right foot,partial,Shoe overlaps the ball and it departs rapidly. Frame 91 nearly repeats 90.
+07,93,121,3.100000,4.033333,Follow-through,Right leg,visible,Leg extends forward before the player turns away.
+02,0,19,0.000000,0.633333,Entry,Both feet,visible,Olive shirt approaches with a fluorescent ball just left of the cone line.
+02,20,34,0.666667,1.133333,Cut right,Right foot,partial,Ball crosses to screen right as the player spreads the feet.
+02,35,59,1.166667,1.966667,Cut left,Both feet,partial,Short touches bring the ball back across the cones. Boots overlap the ball.
+02,60,84,2.000000,2.800000,Turn,Both feet,visible,Leans over the ball on screen left and changes direction again.
+02,85,111,2.833333,3.700000,Cut right,Both feet,partial,Ball crosses the line toward screen right. Other trainees remain behind.
+02,112,148,3.733333,4.933333,Cut left,Both feet,visible,Guides the ball toward screen left past the next cone.
+03,0,6,0.000000,0.200000,Setup,Both feet,visible,Foreground player squares up over the white ball.
+03,7,10,0.233333,0.333333,Inside touch,Left foot,visible,Left shoe moves the ball to screen left.
+03,11,17,0.366667,0.566667,Adjustment,Right leg,visible,Steps out beside the ball.
+03,18,22,0.600000,0.733333,Return touch,Right foot,visible,Inside of the right shoe redirects the ball toward screen right.
+03,23,41,0.766667,1.366667,Carry,Both feet,partial,Moves around the cones with a second player behind.
+03,42,45,1.400000,1.500000,Nudge,Right foot,partial,Right shoe draws close behind the rolling ball. Exact impact unknown.
+03,46,61,1.533333,2.033333,Approach,Both legs,visible,Ball rolls beside the court line.
+03,62,67,2.066667,2.233333,Cross step,Right foot,partial,Crosses in front of the left leg. Shoe overlaps the ball at the line.
+03,68,71,2.266667,2.366667,Exit,Both legs,visible,Ball remains in front as the excerpt ends.
+08,0,23,0.000000,0.766667,Setup,Left leg,visible,Yellow 12 steps into the pass along the sideline.
+08,24,30,0.800000,1.000000,Plant and backswing,Left foot,visible,Left foot supports as right heel rises behind. Both shoes remain in the source.
+08,31,32,1.033333,1.066667,Pass,Right foot,visible,Right shoe meets the ball and the ball moves screen right.
+08,33,65,1.100000,2.166667,Recovery,Both legs,visible,Steps onto the court as the camera follows.
+09,0,26,0.000000,0.866667,Run-up,Both legs,visible,Navy shirt approaches the ball in short strides.
+09,27,31,0.900000,1.033333,Final stride,Right leg,visible,Support foot moves toward the ball.
+09,32,34,1.066667,1.133333,Plant,Right foot,visible,Left knee folds behind the support leg. Frame 33 nearly repeats 32.
+09,35,36,1.166667,1.200000,Kick,Left foot,partial,Blurred left boot and ball overlap before the ball travels screen left.
+09,37,48,1.233333,1.600000,Follow-through,Left leg,visible,Swing crosses the support leg. Frame 38 nearly repeats 37.
+09,49,78,1.633333,2.600000,Recovery,Both legs,visible,Straightens and watches the flight.
+15,0,29,0.000000,0.966667,Raise,Both hands,visible,Red 8 brings both hands above the head.
+15,30,81,1.000000,2.700000,Approach,Both hands,visible,Holds the ball high during small steps toward the touchline.
+15,82,88,2.733333,2.933333,Wind-up,Both wrists,partial,Elbows spread and the ball moves behind the head.
+15,89,90,2.966667,3.000000,Release,Both hands,visible,Hands accelerate over the head. Ball separates above the wrists by 90.
+15,91,120,3.033333,4.000000,Recovery,Both arms,visible,Arms swing down and the rear foot steps forward.
+17,0,84,0.000000,2.800000,Set,Both legs,visible,Keeper adjusts position and widens the stance.
+17,85,99,2.833333,3.300000,Descent,Right knee,visible,Right knee lowers as left foot slides wide and gloves come together.
+17,100,101,3.333333,3.366667,Block,Both gloves,partial,Ball reaches the low gloves beside the right knee and rebounds. Exact point of impact unknown.
+17,102,117,3.400000,3.900000,Brace,Right hand,visible,Ball leaves screen right. Right palm supports the trunk.
+17,118,145,3.933333,4.833333,Rise,Left foot,visible,Left foot comes underneath and right hand lifts as the keeper rises.
+18,0,51,0.000000,1.700000,Shuffle,Both feet,visible,Moves across goal toward screen right and lowers the hips.
+18,52,57,1.733333,1.900000,Lift,Right leg,visible,Right knee rises as the left arm reaches up.
+18,58,59,1.933333,1.966667,Ball crossing,Right leg,unknown,Ball overlaps the raised leg well below the high glove. Exact contact unknown.
+18,60,66,2.000000,2.200000,Drop,Left knee,visible,Right leg extends and left knee drops with left arm still overhead.
+18,67,85,2.233333,2.833333,Brace,Right hand,visible,Right glove bears weight during the seated phase.
+18,86,105,2.866667,3.500000,Rise,Both feet,visible,Feet gather under the hips and the keeper stands.
+18,106,128,3.533333,4.266667,Reset,Both legs,visible,Returns to an upright position near the goal.
+19,0,24,0.000000,0.800000,Set,Both legs,visible,Blue keeper crouches in front of the goal.
+19,25,40,0.833333,1.333333,Dive,Right side,visible,Right knee drops and both arms reach toward screen left.
+19,41,43,1.366667,1.433333,Glove reach,Right glove,partial,Ball passes very close to the outstretched glove. Exact contact unknown.
+19,44,51,1.466667,1.700000,Landing,Right side,visible,Right side meets the ground and legs trail to screen right.
+19,52,68,1.733333,2.266667,Roll,Trunk,partial,Blue shirt stays on the ground through frame 61. Background runners remain behind the net.
+19,69,85,2.300000,2.833333,Push up,Both arms,visible,Rolls toward the grass and presses onto hands and knees.
+19,86,102,2.866667,3.400000,Recovery,Both legs,visible,Returns to the feet and turns toward the field.
+20,0,32,0.000000,1.066667,Sprint,Both legs,visible,Red runner with white socks accelerates along the touchline.
+20,33,43,1.100000,1.433333,Overlap,Both legs,partial,Neon green crosses behind red. Strongest overlap near 36 to 39. No clear ball contact.
+20,44,63,1.466667,2.100000,Stride,Both legs,visible,Red runner pulls ahead during the fast pan.
+20,64,72,2.133333,2.400000,Deceleration,Both legs,visible,Leans back at the white line and shortens the stride.

@@ -56,10 +56,13 @@ class RepositoryTests(unittest.TestCase):
             "soccer-clips/vggt_omega_1b_512.pt", "soccer-clips/smplh.tar.xz",
             "soccer-clips/sam3d/.work/estimates.npz", "soccer-clips/gvhmr/repeat.fbx",
             "soccer-clips/flowhmr/repeat.mp4", "soccer-clips/new-run/tracking.npz",
+            "soccer-clips/runs/19_keeper_dive_recovery/flowhmr/people.json",
+            "soccer-clips/outputs/10_set_ball_strike.csv", "soccer-clips/outputs/sam-samples.csv",
         }
         keep = {
             "soccer-clips/clips/05_stepover_front.mp4", "soccer-clips/review/20_touchline_sprint.mp4",
             "soccer-clips/flowhmr/Run Stepover.command", "soccer-clips/manifest.csv",
+            "soccer-clips/reviews.csv", "soccer-clips/events.csv", "soccer-clips/batch.py",
             "soccer-clips/sam3d/estimate.py", "soccer-clips/flowhmr/stepover-tracking.mp4",
         }
         result = subprocess.run(
