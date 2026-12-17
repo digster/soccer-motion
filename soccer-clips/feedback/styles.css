@@ -135,6 +135,8 @@ h2 svg { color: var(--lime); width: 21px; height: 21px }
 .observations p, main details p, dialog p, dd { font-size: 14px; line-height: 1.65; color: #ccd4d6 }
 .jump { display: inline; color: #e7edef; padding: 0 2px; font: 12.5px var(--mono); border-radius: 3px; background: #30383b; border-bottom: 1px solid #697478 }
 .jump:hover { color: var(--lime); border-color: currentColor }
+#film a { display: block; margin-top: 9px; font-size: 13px; color: var(--sky); text-underline-offset: 3px }
+#film a:hover, #film a:focus-visible { text-decoration: underline }
 main details { border-bottom: 1px solid var(--rule); padding: 0 6px }
 main summary { padding: 15px 0; color: #cbd3d4; font-weight: 500 }
 main summary:hover { color: white }

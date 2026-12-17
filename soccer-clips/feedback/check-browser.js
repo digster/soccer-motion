@@ -44,11 +44,13 @@ async page => {
   check(await read("action") === "34 · Sole stop in close-up", "Wrong sole reference");
   check(await read("simFrame") === "F42" && await read("filmFrame") === "F22", "Sole contact alignment");
   check(await page.locator("video").evaluate(v => v.currentSrc.endsWith("34_sole.mp4")), "Wrong film");
+  check(await page.locator("#film a").count() === 1, "Missing sole-control demonstration");
   await button("All").click();
   // Check physical units independently of frame labels. These two figures
   // come from forward kinematics on the original 60 Hz Shot example.
   await page.getByRole("link", {name: "Shot, Direct match", exact: true}).click();
   await button("F116").click({timeout: 3000});
+  check(await page.locator("#film a").count() === 0, "Previous action's demonstration still visible");
   await page.locator("#technical summary").click();
   await button("Pin F116").waitFor({timeout: 3000});
   const toes = page.getByRole("row", {name: /Right toe/});
@@ -71,6 +73,11 @@ async page => {
     await link.click();
     await page.getByRole("heading", { name, exact: true, level: 1 }).waitFor({timeout: 4000});
     const paired = await page.locator("#footage").isVisible();
+    const demo = page.locator("#film a");
+    if (await demo.count()) {
+      check(/^https:\/\//.test(await demo.getAttribute("href")), name + " demonstration URL");
+      check(await demo.getAttribute("target") === "_blank", name + " replaces the viewer");
+    }
     if (paired) {
       await page.waitForFunction(() => {
         const v = document.querySelector("video");

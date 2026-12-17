@@ -33,7 +33,7 @@ All 54 examples have film. **Direct** shows 36 examples of the action. **Partial
 
 Click a frame number to jump to the start of an observation. **Space** plays or pauses, **← / →** step one 60 fps tick, **Shift** steps ten, and **C** returns to the cue. Each 30 fps film frame spans two ticks. The aligned cue preserves both recordings’ original timing. A held frame marks the end or beginning of a shorter recording. Drag the simulated player to orbit. Use **Full frame** to see the original camera motion. **Copy feedback** includes the example, current frames, evidence and proposed change.
 
-Heights and distances are computed from simulated joint centers. A boot surface can reach the pitch at a different time. The real footage supports visual checks of weight transfer, timing and contact. Camera motion, occlusion and repeated frames limit precision.
+Heights and distances are computed from simulated joint centers. A boot surface can reach the pitch at a different time. The real footage supports visual checks of weight transfer, timing and contact. Camera motion, occlusion and repeated frames limit precision. The film notes on Sole on the ball, Thigh trap, Chest trap, Chip, Glancing header and Chest catch also link to online technique videos. Frame numbers refer only to the local clips.
 
 ## Front stepover on this Mac
 

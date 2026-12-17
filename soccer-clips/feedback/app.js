@@ -366,6 +366,13 @@
       end = match.index + match[0].length;
     }
     target.append(string.slice(end));
+    // A separate drill can show contact hidden in the match camera. Keep
+    // frame citations and playback tied to the offline recording only.
+    if (film && note.demo) {
+      const demo = link(note.demo.label + " ↗", note.demo.url);
+      demo.title = "Open a separate technique video in a new tab";
+      target.append(demo);
+    }
   }
   function link(label, url) {
     const a = make("a", label);
@@ -482,7 +489,7 @@
     if (!decoded) return;
     const lines = [
       selected.name + " · Soccer Sim #" + slug() + " · Example " + selected.example,
-      decoded.clip.caption + " · " + kinds[note.kind][0],
+      decoded.clip.caption + " · " + $("kind").textContent,
       "Cue · " + note.cue + " · Simulation F" + note.frame + (ref ? " ↔ clip " + note.clip + " F" + note.sourceFrame : ""),
       "Selected · F" + simFrame() + " · " + $("phase").textContent + (ref ? " · Footage F" + filmFrame() : ""),
       "", note.title, "Simulation · " + note.sim,
@@ -493,6 +500,7 @@
       "soccer-sim/docs/animations/index.html#" + slug(),
     ];
     if (ref) lines.push(ref.credit + " · " + ref.license, ref.source_url);
+    if (note.demo) lines.push("Additional video · " + note.demo.label, note.demo.url);
     const text = lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);

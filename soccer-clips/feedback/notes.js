@@ -33,7 +33,7 @@ window.NOTES={
     "cue": "Strike",
     "title": "Carry the swing across the planted leg",
     "sim": "The right toe changes height by roughly 26 cm at F113 as the long draw changes to a four-frame swing. The lofted strike is marked at F117.",
-    "film": "Watch the white kicker behind the two foreground players. The ball leaves the turf at F46–48 and climbs above head height by F54. The camera follows only the start of its flight.",
+    "film": "The white kicker strikes at F46–47. The rising ball passes behind the two foreground players and reappears above their heads at F54. Use Full frame to see the launch.",
     "change": "Ease the toe down into the last four frames of the swing. Compare the first few frames of ball rise with the angle of the boot as the kicking knee comes forward."
   },
   "chip": {
@@ -45,9 +45,13 @@ window.NOTES={
     "cue": "Release",
     "title": "Separate the short finish from the full swing",
     "sim": "The chip reaches the ball at F51 after a seven-frame swing. Its follow-through lasts through F68, the same duration as the full shot.",
-    "film": "The white kicker lifts a stationary ball over the foreground players. At F46–48 the boot comes through underneath. The knee is already bending again at F53. The cut ends before the ball lands.",
+    "film": "The boot comes under the stationary ball at F46–47. By F52 the knee bends again. Use Full frame to follow the ball above the two foreground players at F54. The cut ends before it lands.",
     "change": "Shorten the boot’s forward travel after F51 and let the hips continue over the support foot. Compare the finish with Shot at the same speed.",
-    "focus": "Lift and follow-through"
+    "focus": "Lift and follow-through",
+    "demo": {
+      "label": "Chip technique · Sikana",
+      "url": "https://www.sikana.tv/en/sport/football/how-to-kick-a-soccer-ball-chip"
+    }
   },
   "volley": {
     "frame": 50,
@@ -82,9 +86,13 @@ window.NOTES={
     "cue": "Head turn",
     "title": "Judge the turn separately from impact",
     "sim": "Red 2’s glance appears at F36–44. This example has no strike marker during that interval. The named layer alone cannot establish that the ball met the head.",
-    "film": "In the jumping header the ball vanishes behind the head from F60–66. The player turns after the left-first landing. We can see the body turn but cannot measure the glance.",
+    "film": "The ball is hidden behind the head from F60–66 and comes back into view at F68. The player turns after landing. Use the local clip for the turn and the separate demonstration for the redirection.",
     "change": "Check the neck turn against the chest in front view. Test a clean frontal header before changing the maximum glance angle or contact timing.",
-    "focus": "Turn only"
+    "focus": "Turn only",
+    "demo": {
+      "label": "Glancing header · UCoach Soccer",
+      "url": "https://www.youtube.com/watch?v=Ptu1K56rBGI"
+    }
   },
   "run": {
     "frame": 66,
@@ -182,7 +190,11 @@ window.NOTES={
     "title": "Let the boot stop the ball before the shot",
     "sim": "Red 4’s right toe is still 34 cm from the ball’s centre horizontally at F36, when the layer reads “on it”. At F42 the right toe is over the ball, but the supporting left toe joint is about 8 cm below the pitch.",
     "film": "At F18 the white boot meets the upper part of the rolling ball. The sole stays over it through F24, then slips off the side by F28. The ball settles beside the boot. The close-up shows a brief stop.",
-    "change": "Time the stop to the boot reaching the ball at F38. Let the support knee bend without pulling the toe below ground. Release the ankle target as the shot draws back at F49."
+    "change": "Time the stop to the boot reaching the ball at F38. Let the support knee bend without pulling the toe below ground. Release the ankle target as the shot draws back at F49.",
+    "demo": {
+      "label": "Sole control · West Loop Soccer Club",
+      "url": "https://www.youtube.com/watch?v=2tOZTr8FDFA&t=6s"
+    }
   },
   "thigh-trap": {
     "frame": 62,
@@ -195,7 +207,11 @@ window.NOTES={
     "sim": "The thigh rises through F61 and the trap enters the “taken” phase at F62. The left knee changes height by roughly 16 cm at F57 on the way up.",
     "film": "The near player raises the right leg on left support at F44–48, shifts weight, then uses the other leg at F65–68. The exact contact surface is hidden.",
     "change": "Smooth the knee lift and let the receiving foot return under the hips before a second action. Check a right-to-left return without assuming the first touch was on the thigh.",
-    "focus": "Knee lift only"
+    "focus": "Knee lift only",
+    "demo": {
+      "label": "Thigh trap · West Loop Soccer Club",
+      "url": "https://www.youtube.com/watch?v=2tOZTr8FDFA&t=336s"
+    }
   },
   "chest-trap": {
     "frame": 56,
@@ -206,9 +222,13 @@ window.NOTES={
     "cue": "Cushion",
     "title": "Let the chest yield into the next touch",
     "sim": "Blue 3 reaches the taken phase at F56, starts lowering at F65 and gets a new touch at F74. The transition has little time for a full reset.",
-    "film": "The player leans back under the ball at F63–69, loads the left leg at F70–74 and sends the ball back with the raised right leg. Exact chest contact is obscured.",
+    "film": "The near player leans back under the descending ball at F63–69. At F71 the ball passes close to the upper body and drops towards the raised leg at F75. The angle hides the exact contact surface.",
     "change": "Carry some backward lean into the supporting knee bend. Inspect F65–74 with the next touch visible and avoid straightening the torso twice.",
-    "focus": "Torso lean only"
+    "focus": "Torso lean only",
+    "demo": {
+      "label": "Chest control · Sikana",
+      "url": "https://www.sikana.tv/en/sport/football/how-to-control-the-ball-with-the-chest"
+    }
   },
   "stretch": {
     "frame": 43,
@@ -295,7 +315,11 @@ window.NOTES={
     "sim": "The phase reads “met” at F49–63. The match records a goal at F55. This recording shows a chest-height attempt without a successful hold.",
     "film": "At F0–3 the turquoise keeper already has the ball between both gloves at chest height. The elbows fold and the ball comes down towards the waist at F6–15. The camera cuts in after the incoming flight.",
     "change": "Compare the glove spacing at F49 with the ball width. Let the forearms yield on contact, then release the target promptly on the missed save at F55.",
-    "focus": "Secured position only"
+    "focus": "Secured position only",
+    "demo": {
+      "label": "Two-handed catch · W technique",
+      "url": "https://www.youtube.com/watch?v=yYVfB5A1ue8"
+    }
   },
   "overhead-catch": {
     "frame": 57,
@@ -563,7 +587,7 @@ window.NOTES={
     "cue": "Recovery",
     "title": "Give fatigue an entry and an exit",
     "sim": "Red 8’s tired layer appears at F36–49. The right wrist rises about 23 cm on entry while the pelvis stays at almost the same height.",
-    "film": "The white player just behind yellow bends forward at F23–40 and rests both hands on the knees through F41–82. This shows a resting posture. It cannot establish how tired the player is.",
+    "film": "The white player beside yellow folds forward through F23–40 and rests both hands on the knees at F41–82. Compare the weight shift. The footage cannot establish how tired the player is.",
     "change": "Blend breathing and head drop separately from the hands. Compare the last deceleration step to the first stationary frame and check for a sudden posture change.",
     "focus": "Recovery posture"
   },
