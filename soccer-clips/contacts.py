@@ -1,4 +1,4 @@
-"""Articulated corrections for keeper contacts visible in the source excerpts."""
+"""Articulated corrections for contacts visible in the source excerpts."""
 import logging
 
 import numpy as np
@@ -17,6 +17,9 @@ CONTACTS = {
     "19": [(5, 40, 45, .083), (2, 49, 66, .138), (19, 53, 73, .064),
            (4, 72, 83, .083), (20, 75, 79, .074), (21, 75, 79, .074),
            (11, 72, 78, .044)],
+    "20": [(7, 0, 3, .10), (8, 7, 9, .10), (7, 14, 16, .10),
+           (8, 21, 24, .10), (7, 29, 31, .10), (8, 37, 40, .10),
+           (7, 45, 48, .10), (8, 55, 57, .10), (7, 63, 66, .10), (8, 72, 72, .10)],
 }
 
 
@@ -53,7 +56,7 @@ def solve(key, frames, asset, vertices, template, weights, camera, height, K, ob
     saved rig offsets. No free joint translation is possible except at the root.
     """
     constraints = CONTACTS[key]
-    first = min(x[1] for x in constraints) - 14
+    first = max(0, min(x[1] for x in constraints) - 14)
     last = min(len(frames), max(x[2] for x in constraints) + 16)
     span = slice(first, last)
     n = last-first
@@ -70,6 +73,15 @@ def solve(key, frames, asset, vertices, template, weights, camera, height, K, ob
 
     # Independent image observations constrain lateral placement and depth.
     # Use normalized rays so the same tolerances work across different crops.
+    if key == "20":
+        # The right leg swings toward screen left from 50 to 55. Inspecting
+        # both adjacent strides showed three reversed COCO pairs. Change
+        # only the independent knee/ankle targets for this local solve.
+        obs = obs.copy()
+        for i in (51, 54, 55):
+            if obs[i, 10, 0] < obs[i, 11, 0]:
+                obs[i, 8:] = obs[i, [9, 8, 11, 10]]
+        obs[53, 8:10, 2] = 0  # Both detected knees occupy the same leg.
     rays = tensor((obs[span, :, :2] - K[:2, 2]) / K.diagonal()[:2])
     conf = tensor(np.clip((obs[span, :, 2] - .45) / .4, 0., 1.))
     projection = tensor(camera[span]).transpose(1, 2)
@@ -105,7 +117,8 @@ def solve(key, frames, asset, vertices, template, weights, camera, height, K, ob
     scales[[18, 19]] = [0., .25, 0.]
     scales[[7, 8, 20, 21]] = .27
     scales = tensor(scales)
-    edge = np.minimum(np.arange(n), np.arange(n)[::-1])
+    edge = np.minimum(np.arange(n) if first else n, np.arange(n)[::-1] if last < len(frames) else n)
+    edge = np.broadcast_to(edge, (n,))
     envelope = tensor(np.sin(np.clip(edge / 9., 0, 1) * np.pi / 2) ** 2)
     active = tensor(np.clip((edge-4)/8, 0, 1))
     state = torch.zeros((n, 69), dtype=torch.float64, requires_grad=True)
@@ -137,6 +150,13 @@ def solve(key, frames, asset, vertices, template, weights, camera, height, K, ob
         # Smooth the correction rather than the athlete's original impulses.
         cost = cost + state.square().sum() * .42
         cost = cost + 3 * state.diff(dim=0).square().sum() + 24 * state.diff(n=2, dim=0).square().sum()
+        if key == "20":
+            # Preserve the rapid swing while suppressing the one-frame
+            # collapse at 51. Penalize actual ankle acceleration here since
+            # smoothing only the correction would preserve that outlier.
+            ankles = points[:, 7:9]
+            cost = cost + (ankles.diff(n=2, dim=0) / .09).square().sum()
+            cost = cost + (conf[:, 8:].square() * image[:, 8:]).sum() * 2
         # Keep the knee within a flexion range, even during the folded pose.
         knees = adjusted[:, 4:6]
         bend = torch.atan2(knees[..., 2, 1], knees[..., 1, 1])
@@ -156,7 +176,9 @@ def solve(key, frames, asset, vertices, template, weights, camera, height, K, ob
                 cost = cost + ((segment[:, 1] - .044).clamp(max=0.) / .0012).square().sum()
             # Stabilize planted hands, the extended heel and the push-up knee.
             # In 17 the knee is visibly sliding, so leave its travel free.
-            if joint in (8, 20, 21) or (key == "19" and joint == 4):
+            if key == "20":
+                cost = cost + (segment.diff(dim=0) / .038).square().sum()
+            elif joint in (8, 20, 21) or (key == "19" and joint == 4):
                 cost = cost + (segment.diff(dim=0) / .006).square().sum()
                 cost = cost + ((segment - segment.mean(0)) / .026).square().sum()
         return cost

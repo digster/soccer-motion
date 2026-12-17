@@ -50,6 +50,20 @@ class RefinementTests(unittest.TestCase):
                     self.assertLess(float(np.median(gap)), .015)
                     self.assertLess(float(gap.max()), .03)
 
+    def test_sprint_crossing(self):
+        # After the green runner passes, the red player's right foot swings
+        # forward for the next landing. A side reversal collapses the stride.
+        from placement import project
+        row = queue()["20"]
+        with np.load(OUT / (Path(row["path"]).stem + ".npz")) as d:
+            ankles = d["frames"][:, 7:9, :3, 3]
+            xy = project(ankles, d["camera"], float(d["height"]), d["K"])
+        with np.load(take(row, 1) / "tracking.npz") as d:
+            box = d["boxes"]
+        span = (xy[:, 0, 0] - xy[:, 1, 0]) / (box[:, 3] - box[:, 1])
+        self.assertTrue((span[51:56] > .4).all(), span[51:56])
+        self.assertLess(np.max(np.abs(np.diff(span[49:57], n=2))), .32)
+
     def test_rigid_segments_and_timing(self):
         for r in rows("reviews.csv"):
             if r["decision"] != "partial":
