@@ -1,0 +1,7 @@
+clip,person,decision,initial_p95_pct,refined_p95_pct,assessment
+06,1,accepted,72.9,6.1,The projected pose tracks the player as he recedes in the fixed view. The late boots are small in the footage.
+07,1,accepted,33.2,4.7,The player remains aligned through the pan and turn. Repeated exposures still limit the pass timing.
+17,1,accepted,34.6,6.3,The right knee drops for the block and slides into the hand brace. A small gap remains near frame 106. Glove and ball contact is uncertain.
+18,1,accepted,10.8,6.2,The folded left knee and right heel settle before the left foot comes under the keeper. The ball is hidden during the raised-leg action.
+19,1,accepted,145.0,11.0,Use the dive and recovery for body animation. Alignment is least precise around the push-up at 72–81 and the far wrist is partly hidden at 86–90.
+20,1,accepted,165.4,6.8,Red stays selected through the overlap and the right stride opens through 51–55. The fast pan limits absolute speed estimates.

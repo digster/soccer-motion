@@ -6,7 +6,7 @@ Start with [05 · Front stepover](clips/05_stepover_front.mp4). It has one playe
 
 Run `make test` from the repository root to check a clone with Git, uv, Python 3.10+, FFmpeg and ffprobe. The two annotated previews and measured tables are included. Model files, workspaces and 3D renders stay local.
 
-The remaining 19 clips have [104 source action intervals](events.csv) across 1,923 frames. Thirteen takes passed review for body animation. For 06, 07, 17, 18, 19 and 20, use the [selected ranges and notes](reviews.csv). The [analysis workflow](WORKFLOW.md) explains the decisions. The [queue](analysis-queue.csv) records the original camera and tracking plan. Use the [batch commands](ARCHITECTURE.md#reviewing-the-other-19-clips) to reproduce the local workspaces and synced video reviews.
+The other 19 clips have [104 source action intervals](events.csv) across 1,923 frames. Use the [13 approved initial takes](reviews.csv) and [six revised takes](refinements.csv) for body animation. The [analysis workflow](WORKFLOW.md) explains the decisions and remaining uncertainties. The [queue](analysis-queue.csv) records the original camera and tracking plan. The [batch commands](ARCHITECTURE.md#reviewing-the-other-19-clips) cover local workspaces, synced comparisons and approved exports.
 
 | Folder | Clips | Time | Use |
 | --- | ---: | ---: | --- |

@@ -15,6 +15,16 @@ from refine import OUT
 
 
 class RefinementTests(unittest.TestCase):
+    def test_export_decisions_and_reported_errors(self):
+        for r in rows("refinements.csv"):
+            stem = OUT / Path(queue()[r["clip"]]["path"]).stem
+            for suffix in (".fbx", ".bvh"):
+                self.assertEqual(stem.with_suffix(suffix).is_file(), r["decision"] == "accepted")
+            data = np.genfromtxt(stem.with_suffix(".csv"), delimiter=",", names=True)
+            for column, field in (("initial_error_box_heights", "initial_p95_pct"),
+                                  ("center_error_box_heights", "refined_p95_pct")):
+                self.assertAlmostEqual(np.percentile(data[column], 95) * 100, float(r[field]), delta=.05)
+
     def test_projection_drift(self):
         for key in ("06", "07", "17", "18", "19", "20"):
             with self.subTest(clip=key):

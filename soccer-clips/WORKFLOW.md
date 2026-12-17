@@ -22,6 +22,16 @@ All 19 selected players have a detection in every frame. The passes, cuts, volle
 
 The independent SAM pass covered 29 frames. In 13 the right ankle rises above the left on both the cushion and volley. In 15 both wrists are above the nose at frame 89. In 19 a separate GVHMR fit used the same 103 tracking boxes. At frame 61 the keeper is lying on his side. The pelvis-to-head vector is 79° from vertical in FlowHMR and 70° in GVHMR. The FlowHMR pose is closer to horizontal, but its projected center is still 1.38 box heights from the detected center.
 
+## Second pass on the six partial clips
+
+The [refinement decisions](refinements.csv) apply to separate animations in `outputs/refined/`. All six passed review for body motion. Use the [reproduction steps](ARCHITECTURE.md#revisiting-the-partial-takes) to rebuild them. The original six remain partial in the first-pass table.
+
+The coral skeleton is the original camera projection. The teal and orange skeleton uses the refined motion. Both use the same source crop, with no independent image alignment. The error statistic is the 95th percentile of the projected center discrepancy as a percentage of the detected player's height. A smaller error indicates a closer match on screen. Depth and speed remain uncertain.
+
+The camera solve reduced drift during the run away from the camera in 06 and through the pans in 07 and 20. In 20 the red player's right leg swings forward through frames 51–55. Adjacent source frames disambiguate reversed knee and ankle labels on 51, 54 and 55. The frame 53 knee points were too close together to use.
+
+The keeper pass uses visible support intervals. The right knee in 17 slides during the block, with up to 2.6 cm of modeled clearance remaining near frame 106. In 18 the left knee settles over frames 64–75, then lifts as the foot comes under the keeper. In 19 the right hip lands and the left knee supports the recovery. The push-up at 72–81 has the largest remaining projection error and the far wrist is partly obscured at 86–90. Check the target character's contact frames after retargeting.
+
 ## Method
 
 Use **FlowHMR for continuous player motion** and **the original video for ball events**. Start with the [rear stepover](clips/06_stepover_rear.mp4). Keep [05](clips/05_stepover_front.mp4) as the reference. The [analysis queue](analysis-queue.csv) gives the target, camera mode, first frame to inspect and a specific check for each clip.

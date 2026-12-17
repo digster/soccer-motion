@@ -44,18 +44,27 @@ def verify(path, rig, expected):
 
 entries = queue()
 requested = set(sys.argv[sys.argv.index("--") + 1:]) if "--" in sys.argv else set()
+refined = "--refined" in requested
+requested.discard("--refined")
+folder = OUTPUTS / "refined" if refined else OUTPUTS
 checked = set()
-for review in rows("reviews.csv"):
+for review in rows("refinements.csv" if refined else "reviews.csv"):
     key = review["clip"]
     if review["decision"] != "accepted" or (requested and key not in requested):
         continue
     row = entries[key]
     project = take(row, int(review["person"]))
     rig = json.loads((project / "initial_mixamo.json").read_text())
-    expected = np.load(project / rig["joints_file"], allow_pickle=False)[:, :, [0, 2, 1]]
+    stem = Path(row["path"]).stem
+    if refined:
+        with np.load(folder / f"{stem}.npz") as data:
+            expected = data["frames"][:, :22, :3, 3]
+    else:
+        expected = np.load(project / rig["joints_file"], allow_pickle=False)
+    expected = expected[:, :, [0, 2, 1]]
     expected[:, :, 1] *= -1  # Y up to Blender Z up.
     assert rig["frames"] == int(row["frames"])
     for suffix in (".fbx", ".bvh"):
-        verify(OUTPUTS / (Path(row["path"]).stem + suffix), rig, expected)
+        verify(folder / (stem + suffix), rig, expected)
     checked.add(key)
 assert checked and (not requested or checked == requested)

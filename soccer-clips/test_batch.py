@@ -8,6 +8,16 @@ import batch
 
 
 class BatchTests(unittest.TestCase):
+    def test_refinements_are_separate_reviews_of_the_partial_tracks(self):
+        initial = [(r["clip"], r["person"]) for r in batch.rows("reviews.csv")
+                   if r["decision"] == "partial"]
+        revised = batch.rows("refinements.csv")
+        self.assertCountEqual(initial, [(r["clip"], r["person"]) for r in revised])
+        for r in revised:
+            self.assertIn(r["decision"], {"accepted", "partial", "retry"})
+            self.assertTrue(r["assessment"].strip())
+            self.assertTrue(0 <= float(r["refined_p95_pct"]) < float(r["initial_p95_pct"]))
+
     def test_source_intervals_partition_the_queued_frames(self):
         entries = batch.queue()
         events = batch.rows("events.csv")
