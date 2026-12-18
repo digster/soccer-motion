@@ -25,8 +25,9 @@ class FeedbackTests(unittest.TestCase):
 
     def test_recorded_examples(self):
         self.assertEqual(self.data["fps"], 60)
-        self.assertEqual(len(self.data["movements"]), 54)
-        self.assertEqual(len({a["id"] for a in self.data["movements"]}), 54)
+        self.assertEqual(self.data["sources"], "be6013385d530f34")
+        self.assertEqual(len(self.data["movements"]), 64)
+        self.assertEqual(len({a["id"] for a in self.data["movements"]}), 64)
         self.assertEqual(len(self.data["skeleton"]), 22)
         for move in self.data["movements"]:
             with self.subTest(animation=move["id"]):
@@ -133,11 +134,46 @@ class FeedbackTests(unittest.TestCase):
             "sole-stop": "sole", "overhead-catch": "catch", "guard": "wall",
             "down-after-slide": "slide", "arm-up": "signal", "celebrate": "celebration",
             "fouled": "fall", "dive-high": "dive", "dive-mid": "dive",
+            "roll": "sole roll", "pullback": "pullback", "sole-on-ball": "sole contact",
+            "knock-on": "knock-on", "step-over": "stepover", "heel": "back-heel",
+            "curl": "over the wall", "placed": "set-ball", "across": "across",
+            "outside": "outside", "hands-to-ball": "chest", "shot": "instep",
         }.items():
             with self.subTest(action=action):
                 ref = self.data["references"][notes[action]["clip"]]
                 self.assertIn(excerpt, ref["action"].lower())
         self.assertEqual([key for key, note in notes.items() if not note["clip"]], [])
+
+    def test_refresh_scope(self):
+        # Status describes the selected simulation, irrespective of the age
+        # of the film. Step-over uses clip 05 and Shot uses the new clip 49.
+        notes = assignment("notes.js", "NOTES")
+        added = {"roll", "pullback", "sole-on-ball", "knock-on", "step-over",
+                 "curl", "placed", "across", "outside", "heel"}
+        unchanged = {"stand", "run", "backpedal", "side-step", "cut", "over-ball",
+                     "ready", "hands-on-hips", "guard", "foot-to-ball", "plant-foot"}
+        for key, note in notes.items():
+            expected = "New" if key in added else None if key in unchanged else "Updated"
+            self.assertEqual(note.get("status"), expected, key)
+        for key in ("curl", "placed", "outside"):
+            self.assertEqual(notes[key]["kind"], "Related")
+            self.assertTrue(notes[key]["demo"]["url"].startswith("https://"))
+        sole_moves = ("sole-stop", "roll", "sole-on-ball", "pullback", "step-over")
+        self.assertEqual(len({notes[key]["clip"] for key in sole_moves}), len(sole_moves))
+
+    def test_current_recording_outcomes(self):
+        # These outcomes changed since the first set of feedback. A phase
+        # called "met" occurs in both successful and unsuccessful saves.
+        notes = assignment("notes.js", "NOTES")
+        for key, text in (("shot", "strikes it (shot)"), ("heel", "strikes it (pass)"),
+                          ("slide", "challenge wins it"), ("chest-catch", "holds it"),
+                          ("overhead-catch", "holds it"), ("outside", "strikes it (pass)"),
+                          ("across", "strikes it (pass)"), ("curl", "strikes it (shot)"),
+                          ("placed", "strikes it (shot)")):
+            with self.subTest(move=key):
+                clip = next(c for c in self.data["clips"] if c["movement"] == key)
+                self.assertTrue(any(text in mark["text"] and mark["frame"] == notes[key]["frame"]
+                                    for mark in clip["marks"]))
 
 
 if __name__ == "__main__":

@@ -14,9 +14,13 @@ sys.path.insert(0, str(HERE.parent))
 from batch import BASE, queue, rows, take
 
 # One specific example per review. The numbers are one-based, as in the source URL.
-EXAMPLES = {"scoop": 3, "keeper-shuffle": 2, "foot-trap": 2, "dive-low": 3}
-RECORDING = "9fc3de9faaa863d4"
-REVISION = "af021ae96bf702a0ce8e4623c78d3e4de62b5143"
+EXAMPLES = {
+    "scoop": 3, "keeper-shuffle": 2, "foot-trap": 2, "dive-low": 3,
+    "overhead-catch": 2, "pullback": 2, "outside": 3, "heel": 3,
+    "across": 2, "slide-leg": 2,
+}
+RECORDING = "be6013385d530f34"
+REVISION = "c95329ff1e24ecd04bef696e58cb2e07197efb42"
 
 
 def snapshot(root):
