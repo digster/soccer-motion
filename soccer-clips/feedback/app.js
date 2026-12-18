@@ -53,6 +53,12 @@
     Related: ["Partial match", "Only the named phase or position is visible. Check the film note before judging the rest of the action."],
     Unpaired: ["No match", "The simulation can be checked on its own. The panel describes the footage still needed."],
   };
+  // A new recording can reuse older film. Track the simulation revision
+  // separately from both the footage ID and the quality of the match.
+  const changes = {
+    New: "Added to the original animation review",
+    Updated: "Previously reviewed animation with a changed recording",
+  };
   const mobile = matchMedia("(max-width: 960px)");
   let filter = "All", results = ids, active, selected, note, ref, decoded, viewer;
   let ticket = 0, tick = 0, playing = false, origin = 0, animation, fullFrame = false;
@@ -96,7 +102,7 @@
     results = ids.filter(id => {
       const n = notes[id], source = data.references[n.clip];
       const text = [id, library[id].name, n.title, source?.action, n.clip && "clip " + n.clip].join(" ");
-      const matches = filter === "All" || n.kind === filter || (filter === "New" && Number(n.clip) >= 21);
+      const matches = filter === "All" || n.kind === filter || n.status === filter;
       return matches && text.toLowerCase().includes(query);
     });
     $("total").textContent = results.length;
@@ -138,14 +144,21 @@
     renderList();
   }
   const available = Object.keys(kinds).filter(kind => ids.some(id => notes[id].kind === kind));
-  for (const kind of ["All", ...available, "New"]) {
+  for (const kind of ["All", ...available, ...Object.keys(changes)]) {
     const label = { Unpaired: "Gaps", Related: "Partial" }[kind] || kind;
     const button = make("button", label);
-    if (kind === "New") button.title = "Reviews using the new footage, starting with clip 21";
+    if (changes[kind]) {
+      const count = ids.filter(id => notes[id].status === kind).length;
+      const badge = make("span", count);
+      badge.setAttribute("aria-hidden", "true");
+      button.append(badge);
+      button.title = changes[kind];
+      button.className = "revision";
+    }
     button.value = kind;
     button.onclick = () => { filter = kind; renderList(); };
     $("filters").append(button);
-    if (kind === "All" || kind === "New") continue;
+    if (!kinds[kind]) continue;
     const term = make("dt", kinds[kind][0] + " · " + ids.filter(id => notes[id].kind === kind).length);
     term.className = kind.toLowerCase();
     $("legend").append(term, make("dd", kinds[kind][1]));
@@ -447,7 +460,8 @@
     updatePosition(true);
     window.scrollTo(0, 0);
     document.title = selected.name + " · Animation feedback";
-    $("family").textContent = families.find(g => g.id === selected.family).name + "  /  Example " + move.example;
+    const group = families.find(g => g.id === selected.family);
+    $("family").textContent = [group.name, "Example " + move.example, note.status].filter(Boolean).join("  /  ");
     $("name").textContent = move.name;
     $("kind").textContent = note.focus ? "Partial · " + note.focus : kinds[note.kind][0];
     $("kind").className = note.kind.toLowerCase();

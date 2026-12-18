@@ -52,8 +52,10 @@ aside { display: flex; flex-direction: column; position: sticky; top: var(--head
 .search input { width: 100%; min-width: 0; font-size: 13px; outline: none; padding: 0; color: var(--text) }
 .search input::placeholder { color: #8e9a9e }
 kbd { border: 1px solid #394345; border-radius: 4px; text-align: center; font: 12px var(--mono); padding: 2px 5px }
-#filters { display: flex; gap: 3px; justify-content: space-between }
-#filters button { padding: 5px 7px; font-size: 12px; color: var(--dim); border-radius: 6px }
+#filters { display: flex; flex-wrap: wrap; gap: 4px }
+#filters button { flex: 1 0 21%; padding: 5px 4px; font-size: 12px; color: var(--dim); border-radius: 6px }
+#filters .revision { flex-basis: 44%; border: 1px solid var(--rule); gap: 6px }
+#filters span { font: 11px var(--mono); color: var(--lime) }
 #filters [aria-pressed=true] { color: var(--text); background: #303839 }
 nav { padding: 0 12px 24px; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #364043 transparent; scrollbar-width: thin }
 summary { list-style: none; user-select: none; font-weight: 550 }

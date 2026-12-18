@@ -26,19 +26,24 @@ The [reel builder](compilation.py) embeds source credits and chapter names. The 
 
 ## Animation feedback
 
-Open [feedback/index.html](feedback/index.html) from the checkout in a current desktop browser. It plays a saved Soccer Sim example for each of 54 animations. The viewer uses the existing MP4s and runs without a server, models, or a simulator installation. **Original review** opens the corresponding example if the original checkout is at `~/lab/soccer-sim` and this project is at `~/lab/experiments/soccer-motion`.
+Open [feedback/index.html](feedback/index.html) from the checkout in a current desktop browser. It plays a saved Soccer Sim example for each of 64 animations. The viewer uses local MP4s and runs without a server, models, or a simulator installation. **Original review** opens the corresponding example if the original checkout is at `~/lab/soccer-sim` and this project is at `~/lab/experiments/soccer-motion`.
+
+**New** selects the 10 movements added since the 54-animation review. **Updated** selects the 43 earlier examples whose recordings changed. **All** also includes the 11 unchanged examples. The labels follow the simulation. For example, the new [Step-over](feedback/index.html#step-over) uses the original front stepover video, clip 05.
 
 | Try | What to check |
 | --- | --- |
-| [Sole on the ball](feedback/index.html#sole-stop) · clip 34 | Compare the boot on top of the ball at F42 and film F22. Step back to F36 to see how early the game labels the pose. |
-| [Shot](feedback/index.html#shot) · clip 10 | Click F115, then step to F116. Check the change in toe height before the ball leaves. The real player kicks with the other leg. |
+| [Sole on the ball](feedback/index.html#sole-stop) · clip 34 | Compare the stop at F42 and film F22 with the [moving contact](feedback/index.html#sole-on-ball) in clip 52. |
+| [Roll under the sole](feedback/index.html#roll) · clip 50 | Watch the sideways rotation under the boot. Compare the direction with the [pullback](feedback/index.html#pullback) in clip 51. |
+| [Back-heel](feedback/index.html#heel) · clip 44 | Check the change of direction at F71 against the heel driving the ball behind the support leg at film F33. |
+| [Shot](feedback/index.html#shot) · clip 49 | Click F115 and step through F117. The left toe drops from 57 to 5 cm before the shot at F120. |
+| [Slide](feedback/index.html#slide) · clip 33 | Compare the lead foot on the win at F57 with film F43. The replay is in slow motion. |
 | [Cut](feedback/index.html#cut) · clip 01 | Step through F45–48. Compare the rapid side changes with one continuous plant in the footage. |
 | [Planted foot](feedback/index.html#plant-foot) · clip 07 | Open **Animation layers, measurements and source**, pin F46 and select F51. The right ankle shifts 37 cm horizontally as the layer fades. |
 | [Keeper down](feedback/index.html#keeper-down) · clip 19 | Compare the hand and knee support during recovery. The far wrist is partly hidden. |
 
-All 54 examples have film. **Direct** shows 36 examples of the action. **Partial** shows 18 comparisons where the badge identifies the specific part to judge. For instance, the chest catch starts with the ball already in the gloves. **New** selects the 30 updated comparisons, including the 13 previously missing references. The reviews use 38 distinct clips.
+The reviews use 45 distinct clips. **Direct** shows 41 examples of the action. **Partial** shows 23 comparisons where the badge identifies the specific part to judge. For instance, the chest catch starts with the ball already in the gloves. The [curled shot](feedback/index.html#curl) shows the sweep and lift over a wall. A separate technique video covers the bend. External demonstrations need a connection.
 
-[Additional footage](feedback/footage.csv) lists 23 silent excerpts, including a slow-motion slide replay (33). Clips 21–38 are credited to their DVIDS sources. Clips 39–43 are excerpts of [Real Madrid’s goalkeeper training](https://commons.wikimedia.org/wiki/File:Train_like_a_Real_Madrid_goalkeeper!_-_Courtois,_Lunin_%26_Altube.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These clips are trimmed, muted and transcoded for inspection at 30 fps. **Footage and credit** links the original and the applicable terms for each selection.
+[Additional footage](feedback/footage.csv) lists 32 silent excerpts, including a slow-motion slide replay (33). Clips 21–38 and 44–52 are credited to their DVIDS sources. Clips 39–43 are excerpts of [Real Madrid’s goalkeeper training](https://commons.wikimedia.org/wiki/File:Train_like_a_Real_Madrid_goalkeeper!_-_Courtois,_Lunin_%26_Altube.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These clips are trimmed, muted and transcoded for inspection at 30 fps. **Footage and credit** links the original and the applicable terms for each selection.
 
 Click a frame number to jump to the start of an observation. **Space** plays or pauses, **← / →** step one 60 fps tick, **Shift** steps ten, and **C** returns to the cue. Each 30 fps film frame spans two ticks. The aligned cue preserves both recordings’ original timing. A held frame marks the end or beginning of a shorter recording. Drag the simulated player to orbit. Use **Full frame** to see the original camera motion. **Copy feedback** includes the example, current frames, evidence and proposed change.
 

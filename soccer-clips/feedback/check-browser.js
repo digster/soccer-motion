@@ -24,7 +24,7 @@ async page => {
   await page.keyboard.press("ArrowRight");
   check(await read("simFrame") === "F44", "Step failed");
   await page.keyboard.press("c");
-  check(await read("simFrame") === "F58" && await read("filmFrame") === "F46", "Cue alignment");
+  check(await read("simFrame") === "F43" && await read("filmFrame") === "F46", "Cue alignment");
   await button("Play").click();
   await page.waitForFunction(() => document.querySelector("video").currentTime > 1.65);
   await button("Pause").click();
@@ -35,13 +35,19 @@ async page => {
   await search.fill("not a movement");
   await button("Clear filters").click();
   await button("Partial").click();
-  check(await read("total") === "18", "Partial matches");
+  check(await read("total") === "23", "Partial matches");
   await button("New").click();
-  check(await read("total") === "30", "New reference filter");
+  check(await read("total") === "10", "New animations");
+  await page.locator('nav a[href="#step-over"]').click();
+  await page.waitForFunction(() => document.querySelector("#action").textContent.startsWith("05 ·"));
+  check((await read("family")).includes("New"), "New movement with older footage");
+  await button("Updated").click();
+  check(await read("total") === "43", "Previously reviewed animations");
   await page.getByRole("link", {name: "Sole on the ball, Direct match"}).click();
   await page.getByRole("heading", {name: "Sole on the ball", exact: true}).waitFor({timeout: 4000});
   await page.waitForFunction(() => document.querySelector("video").readyState >= 2);
   check(await read("action") === "34 · Sole stop in close-up", "Wrong sole reference");
+  check((await read("family")).includes("Updated"), "Missing revision marker");
   check(await read("simFrame") === "F42" && await read("filmFrame") === "F22", "Sole contact alignment");
   check(await page.locator("video").evaluate(v => v.currentSrc.endsWith("34_sole.mp4")), "Wrong film");
   check(await page.locator("#film a").count() === 1, "Missing sole-control demonstration");
@@ -53,9 +59,9 @@ async page => {
   check(await page.locator("#film a").count() === 0, "Previous action's demonstration still visible");
   await page.locator("#technical summary").click();
   await button("Pin F116").waitFor({timeout: 3000});
-  const toes = page.getByRole("row", {name: /Right toe/});
+  const toes = page.getByRole("row", {name: /Left toe/});
   const values = await toes.locator("td").allTextContents();
-  check(values[0] === "56" && values[1] === "3", "Shot toe heights " + values);
+  check(values[0] === "57" && values[1] === "30", "Shot toe heights " + values);
   await page.getByRole("link", {name: "Planted foot, Direct match"}).click();
   await button("F46").click({timeout: 3000});
   await button("Pin F46").click({timeout: 3000});
@@ -66,12 +72,24 @@ async page => {
   check(await read("simFrame") === "F43", "Strike event");
   await page.locator("#technical summary").click();
   const links = await page.locator("nav a").all();
-  check(links.length === 54, "Missing animation");
+  check(links.length === 64, "Missing animation");
   let videos = 0, jumps = 0;
   for (const link of links) {
     const name = await link.textContent();
     await link.click();
     await page.getByRole("heading", { name, exact: true, level: 1 }).waitFor({timeout: 4000});
+    // File links must preserve the actual one-based example in Soccer Sim.
+    // Served pages link to the source of that movement at the pinned revision.
+    const target = new URL(await page.locator("#original").evaluate(a => a.href));
+    if (page.url().startsWith("file:")) {
+      const [, example] = (await read("family")).match(/Example (\d+)/);
+      const hash = new URL(page.url()).hash + (example === "1" ? "" : "-" + example);
+      check(target.pathname.endsWith("/soccer-sim/docs/animations/index.html") &&
+        target.hash === hash, name + " original example");
+    } else {
+      check(target.pathname.includes("/soccer-sim/blob/c95329f") && /^#L\d+$/.test(target.hash),
+        name + " source revision");
+    }
     const paired = await page.locator("#footage").isVisible();
     const demo = page.locator("#film a");
     if (await demo.count()) {
