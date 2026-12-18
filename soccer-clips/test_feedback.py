@@ -138,6 +138,7 @@ class FeedbackTests(unittest.TestCase):
             "knock-on": "knock-on", "step-over": "stepover", "heel": "back-heel",
             "curl": "over the wall", "placed": "set-ball", "across": "across",
             "outside": "outside", "hands-to-ball": "chest", "shot": "instep",
+            "slide": "slide tackle",
         }.items():
             with self.subTest(action=action):
                 ref = self.data["references"][notes[action]["clip"]]
